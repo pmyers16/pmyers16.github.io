@@ -19,6 +19,9 @@ main:
     
   - title: "CV"
     url: /files/Patrick_Myers_resume.pdf
+
+  - title: "Animated CV"
+    url: /interactive_cv/
     
   # - title: "CV"
   #   url: /cv-json/
