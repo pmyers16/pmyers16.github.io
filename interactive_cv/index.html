@@ -1,0 +1,216 @@
+---
+layout: null
+sitemap: false
+permalink: /interactive_cv/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Patrick Myers · Interactive CV</title>
+<meta name="description" content="Patrick Myers's research and work, as VHS tapes in a retro media room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#f3e6cc}a:hover{color:#ffffff}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px);animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:.9}50%{opacity:1}51%{opacity:.7}52%{opacity:1}}
+.roll{animation:roll .8s ease-out}
+@keyframes roll{0%{transform:translateY(-10%);filter:blur(3px);opacity:.4}60%{transform:translateY(2%)}100%{transform:none;filter:none;opacity:1}}
+.glow{text-shadow:0 0 8px rgba(255,255,255,.5),2px 0 rgba(255,70,70,.35),-2px 0 rgba(70,150,255,.35)}
+.tape{transition:transform .15s ease}.tape:hover,.tape:focus-visible{transform:translateY(-10px)}
+.tape:focus-visible,.vbtn:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.scan,.roll{animation:none}.tape{transition:none}}
+.tape{width:50px;height:220px;flex-shrink:0;border:none;border-radius:3px;padding:10px 7px;background:linear-gradient(90deg,#0d0d0d,#1c1c1c 40%,#0f0f0f);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:2px 0 0 rgba(0,0,0,.5)}
+.tape .label{flex:1;width:100%;border-radius:2px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:'Permanent Marker',cursive;font-size:16px;color:#1a1a1a;white-space:nowrap}
+.tape .vhs{font-size:10px;font-weight:700;letter-spacing:.1em;color:#a5a5a5}
+.gap{width:50px;height:220px;flex-shrink:0;box-sizing:border-box;border:2px dashed rgba(243,230,204,.3);border-radius:3px}
+[hidden]{display:none !important}
+#rack{flex-wrap:wrap}
+#play{overflow-y:auto}
+@media (max-width:720px){
+.tv-side,.door{display:none !important}
+.tv-body{padding:12px !important;gap:0 !important;border-radius:16px !important}
+.bezel{padding:8px !important;border-radius:12px !important}
+header{padding:20px 16px !important}
+main{padding:8px 10px 32px !important}
+#screen{aspect-ratio:auto !important;min-height:420px;border-radius:28px/22px !important}
+#idle>div:nth-child(2){font-size:52px !important}
+#play{padding:18px 20px !important;gap:6px !important}
+#play>div:nth-child(1){font-size:22px !important}
+#play>div:nth-child(2){font-size:19px !important;margin-top:4px !important}
+#play>div:nth-child(3){font-size:34px !important}
+#play>div:nth-child(4),#play>div:nth-child(5),#play>div:nth-child(6){font-size:19px !important}
+.tape,.gap{width:44px;height:190px}
+}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; font-family: 'Space Grotesk', system-ui, sans-serif; color: #f3e6cc; background: linear-gradient(to top, #7a3f1e 0, #8a4a24 120px, #1e110a 120px, #1e110a 134px, transparent 134px), repeating-linear-gradient(90deg, #5e3c23 0 64px, #4a2e1a 64px 68px, #55361f 68px 132px, #4a2e1a 132px 136px)">
+
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
+    <div style="background: #2b1a0e; border: 3px solid #b8863b; border-radius: 6px; padding: 10px 20px; box-shadow: 0 6px 0 rgba(0,0,0,.35)">
+      <div style="font-family: 'Permanent Marker', cursive; font-size: 30px; color: #f2c14e; line-height: 1.1">Patrick Myers</div>
+      <div style="font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #e9d9bb">Biomedical engineer · research &amp; work, on tape</div>
+    </div>
+    <a href="/files/Patrick_Myers_resume.pdf" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(20,12,6,.55); border: 1px solid rgba(243,230,204,.4); font-size: 15px; font-weight: 600; text-decoration: none">Skip to plain résumé →</a>
+  </header>
+
+  <main style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 24px 40px">
+    <div style="width: 1260px; max-width: 100%; display: flex; flex-direction: column">
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 44px; padding: 0 28px">
+
+        <div style="width: 760px; max-width: 100%; display: flex; flex-direction: column; align-items: center">
+          <div class="tv-body" style="width: 100%; box-sizing: border-box; display: flex; gap: 22px; padding: 26px; border-radius: 22px; background: linear-gradient(160deg, #7b5030, #5a3820); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 18px 30px rgba(0,0,0,.45)">
+            <div class="bezel" style="flex: 1; min-width: 0; background: #141414; border-radius: 18px; padding: 14px">
+              <div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 48px / 36px; background: #2340c8; box-shadow: inset 0 0 80px rgba(0,0,0,.65)" id="screen">
+
+                
+                  <div id="idle" class="glow" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; font-family: 'VT323', monospace; color: #ffffff">
+                    <div style="position: absolute; top: 26px; left: 36px; font-size: 34px">CH 03</div>
+                    <div style="font-size: 78px; line-height: 1">INSERT TAPE</div>
+                    <div style="font-size: 28px; opacity: .85">pick one from the rack →</div>
+                  </div>
+
+                  <div id="play" hidden aria-live="polite" class="glow" style="position: absolute; inset: 0; box-sizing: border-box; padding: 28px 42px; display: flex; flex-direction: column; gap: 10px; font-family: 'VT323', monospace; color: #ffffff">
+                    <div style="display: flex; justify-content: space-between; font-size: 30px">
+                      <span>PLAY ▶</span><span>SP 0:00:01</span>
+                    </div>
+                    <div style="margin-top: 12px; font-size: 24px; letter-spacing: .08em" id="t-kind"></div>
+                    <div style="font-size: 46px; line-height: 1" id="t-title"></div>
+                    <div style="font-size: 24px; line-height: 1.1; opacity: .9" id="t-role"></div>
+                    <div style="font-size: 23px; line-height: 1.15; opacity: .9; max-width: 94%" id="t-summary"></div>
+                    <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 23px" id="t-links"></div>
+                  </div>
+
+                <div class="scan"></div>
+                <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.16), transparent 45%), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.45))"></div>
+              </div>
+            </div>
+
+            <div class="tv-side" aria-hidden="true" style="width: 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 8px">
+              <div style="font-size: 11px; letter-spacing: .14em; color: #e9d9bb">HOMEVIEW</div>
+              <div style="width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a4a, #111); position: relative; box-shadow: 0 3px 0 rgba(0,0,0,.4)"><div style="position: absolute; left: 24px; top: 5px; width: 4px; height: 18px; background: #d9d9d9; border-radius: 2px"></div></div>
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a4a, #111); position: relative"><div style="position: absolute; left: 20px; top: 4px; width: 4px; height: 15px; background: #d9d9d9; border-radius: 2px; transform: rotate(40deg); transform-origin: 2px 18px"></div></div>
+              <div style="width: 56px; flex-grow: 1; min-height: 90px; border-radius: 6px; background: repeating-linear-gradient(0deg, #2a1a0e 0 3px, #6a4528 3px 7px)"></div>
+              <div style="width: 10px; height: 10px; border-radius: 50%; background: #5a1a16; box-shadow: 0 0 8px #5a1a16" id="led"></div>
+            </div>
+          </div>
+          <div aria-hidden="true" style="width: 84%; display: flex; justify-content: space-between">
+            <div style="width: 70px; height: 10px; border-radius: 0 0 4px 4px; background: #1b1b1b"></div>
+            <div style="width: 70px; height: 10px; border-radius: 0 0 4px 4px; background: #1b1b1b"></div>
+          </div>
+        </div>
+
+        <div style="width: 384px; max-width: 100%; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <div style="transform: rotate(-3deg); background: #f6e27a; color: #2b1a0e; font-family: 'Permanent Marker', cursive; font-size: 19px; padding: 10px 14px; box-shadow: 0 6px 12px rgba(0,0,0,.35)">Pick a tape, any tape.</div>
+            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #f3e6cc">
+              <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f2c14e"></span>Research</span>
+              <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #ef7a4f"></span>Work</span>
+              <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #7cc4c0"></span>Education</span>
+              <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f4f1e8"></span>Home video</span>
+            </div>
+          </div>
+          <div style="box-sizing: border-box; padding: 16px 14px 0; border: 8px solid #3b2414; border-bottom-width: 12px; border-radius: 4px 4px 2px 2px; background: #24150b; box-shadow: inset 0 10px 20px rgba(0,0,0,.6), 0 10px 16px rgba(0,0,0,.35)">
+            <div style="display: flex; gap: 8px; align-items: flex-end; justify-content: center" id="rack"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 20px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#a06a3e, #7d5230); box-shadow: 0 2px 0 #3b2414"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 16px 18px; margin: 0 10px; background: linear-gradient(#5c3a21, #4a2e19); box-shadow: 0 18px 26px rgba(0,0,0,.45)">
+        <div class="door" aria-hidden="true" style="flex: 1 1 240px; min-height: 130px; border-radius: 4px; background: repeating-linear-gradient(90deg, #6e4628 0 10px, #4a2e19 10px 13px); box-shadow: inset 0 0 0 3px #3b2414; position: relative"><div style="position: absolute; right: 14px; top: 50%; width: 8px; height: 40px; margin-top: -20px; border-radius: 4px; background: #c9a15a"></div></div>
+        <div style="flex: 1 1 560px; min-height: 130px; box-sizing: border-box; border-radius: 4px; padding: 18px 22px; background: #160d07; box-shadow: inset 0 10px 22px rgba(0,0,0,.8); display: flex; flex-direction: column; justify-content: flex-end">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 6px; background: linear-gradient(#2a2a2d, #19191b); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 #000">
+            <div style="flex: 1 1 200px; height: 30px; border-radius: 3px; background: #050505; box-shadow: inset 0 3px 6px rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: .14em; color: #a8a8a8" id="slot">INSERT TAPE</div>
+            <div style="font-family: 'VT323', monospace; font-size: 24px; color: #6ef2a0; background: #07130d; padding: 2px 12px; border-radius: 3px; text-shadow: 0 0 6px rgba(110,242,160,.7); min-width: 120px; text-align: center" id="vcr">--:--</div>
+            <button class="vbtn" id="eject" type="button" style="min-height: 44px; padding: 0 16px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">EJECT ⏏</button>
+          </div>
+        </div>
+        <div class="door" aria-hidden="true" style="flex: 1 1 240px; min-height: 130px; border-radius: 4px; background: repeating-linear-gradient(90deg, #6e4628 0 10px, #4a2e19 10px 13px); box-shadow: inset 0 0 0 3px #3b2414; position: relative"><div style="position: absolute; left: 14px; top: 50%; width: 8px; height: 40px; margin-top: -20px; border-radius: 4px; background: #c9a15a"></div></div>
+      </div>
+      <div aria-hidden="true" style="display: flex; justify-content: space-between; padding: 0 70px">
+        <div style="width: 16px; height: 54px; background: linear-gradient(90deg, #3b2414, #5c3a21); clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); transform: skewX(8deg)"></div>
+        <div style="width: 16px; height: 54px; background: linear-gradient(90deg, #3b2414, #5c3a21); clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); transform: skewX(-8deg)"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  var SCHOLAR = 'https://scholar.google.com/citations?user=HjXiQD8AAAAJ';
+  var DISS = 'https://jscholarship.library.jhu.edu/handle/1774.2/71951';
+  var TAPES = [
+    { id: 'about', label: 'ABOUT ME', color: '#f4f1e8', kind: 'HOME VIDEO', title: 'Patrick Myers', role: 'Biomedical engineer, D.Eng.', dates: 'Johns Hopkins', summary: '7 years in computational neuroscience, from closed-loop nerve stimulation research to FDA-regulated commercial software. Open to relocating.', links: [{ label: 'pmyers16@jhu.edu', href: 'mailto:pmyers16@jhu.edu' }, { label: 'Google Scholar', href: SCHOLAR }] },
+    { id: 'r1', label: 'NCSL 2023–NOW', color: '#f2c14e', kind: 'RESEARCH', title: 'Closed-loop pain relief', role: 'Graduate Research Scientist, Neuromedical Control Systems Lab', dates: '2023 – present', summary: 'Built an in-silico closed-loop nerve stimulation system to normalize pain processing in neuropathic rats, with state-space models of thalamic responses.', links: [{ label: 'CDC 2024 paper', href: 'https://doi.org/10.1109/CDC56724.2024.10885903' }, { label: 'Dissertation', href: DISS }] },
+    { id: 'r2', label: 'NCSL 2021–23', color: '#f2c14e', kind: 'RESEARCH', title: 'Epilepsy, from normal EEG', role: 'Assistant Research Scientist, Neuromedical Control Systems Lab', dates: '2021 – 2023', summary: 'Machine learning on network features of routine scalp EEG to predict epilepsy. Data from 5 clinical centers; prospective tests now at 3.', links: [{ label: 'Annals of Neurology 2024', href: 'https://doi.org/10.1002/ana.27168' }] },
+    { id: 'w1', label: 'NEUROLOGIC SOL.', color: '#ef7a4f', kind: 'WORK', title: 'Neurologic Solutions', role: 'Director of Product Development', dates: '2019 – 2024', summary: 'Turned seizure-onset-zone localization into a cloud product: co-led the FDA 510(k) effort and co-built the Python REST API on AWS.', links: [{ label: 'Company site', href: 'https://www.neurologicsolutions.net/' }] },
+    { id: 'edu', label: 'JHU 2015–25', color: '#7cc4c0', kind: 'EDUCATION', title: 'Johns Hopkins, x3', role: 'B.S. 2018 · M.Eng. 2019 · D.Eng. 2025', dates: 'Biomedical Engineering', summary: 'Dissertation: restoring pain processing in neuropathic chronic pain with closed-loop neuromodulation. Tau Beta Pi; Alpha Eta Mu Beta.', links: [{ label: 'Dissertation', href: DISS }] },
+    { id: 'pubs', label: 'PUBLICATIONS', color: '#f2c14e', kind: 'PUBLICATIONS', title: 'Selected papers', role: 'Annals of Neurology · Nature Scientific Data', dates: '2021 – 2024', summary: 'Diagnosing epilepsy with dynamic network models (2024); neural fragility after resection (medRxiv); standardizing human brain parcellations (2021).', links: [{ label: 'Google Scholar', href: SCHOLAR }] }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var rack = $('rack'), screen = $('screen'), idle = $('idle'), play = $('play');
+  var sel = null;
+
+  function render() {
+    var t = null;
+    rack.innerHTML = '';
+    TAPES.forEach(function (x) {
+      if (x.id === sel) {
+        t = x;
+        var gap = document.createElement('div');
+        gap.className = 'gap';
+        rack.appendChild(gap);
+        return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tape';
+      b.setAttribute('aria-label', 'Play tape: ' + x.label);
+      var lab = document.createElement('div');
+      lab.className = 'label';
+      lab.style.background = x.color;
+      lab.textContent = x.label;
+      var vhs = document.createElement('div');
+      vhs.className = 'vhs';
+      vhs.textContent = 'VHS';
+      b.appendChild(lab); b.appendChild(vhs);
+      b.addEventListener('click', function () { sel = x.id; render(); });
+      rack.appendChild(b);
+    });
+    screen.style.background = t ? '#0b0f1a' : '#2340c8';
+    idle.hidden = !!t;
+    play.hidden = !t;
+    $('led').style.background = t ? '#ff4a3d' : '#5a1a16';
+    $('led').style.boxShadow = '0 0 8px ' + (t ? '#ff4a3d' : '#5a1a16');
+    $('vcr').textContent = t ? 'PLAY 0:01' : '--:--';
+    $('slot').textContent = t ? 'TAPE IN · ' + t.label : 'INSERT TAPE';
+    if (t) {
+      $('t-kind').textContent = t.kind;
+      $('t-kind').style.color = t.color;
+      $('t-title').textContent = t.title;
+      $('t-role').textContent = t.role + ' · ' + t.dates;
+      $('t-summary').textContent = t.summary;
+      var L = $('t-links');
+      L.innerHTML = '';
+      t.links.forEach(function (lk) {
+        var a = document.createElement('a');
+        a.href = lk.href;
+        a.textContent = lk.label + ' ↗';
+        if (/^https?:/.test(lk.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+        L.appendChild(a);
+      });
+      play.classList.remove('roll'); void play.offsetWidth; play.classList.add('roll');
+    }
+  }
+  $('eject').addEventListener('click', function () { sel = null; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
