@@ -1,0 +1,41 @@
+---
+layout: null
+sitemap: false
+permalink: /random_cv/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Patrick Myers · Random Résumé</title>
+<script>
+  // Pick one of the interactive résumés at random. replace() keeps this page out of the back-button history.
+  (function () {
+    var PAGES = ['/interactive_cv/', '/operation_cv/', '/blanks_cv/', '/bureau_cv/'];
+    location.replace(PAGES[Math.floor(Math.random() * PAGES.length)]);
+  })();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1e110a;color:#f3e6cc;font:16px/1.5 system-ui,sans-serif;text-align:center}
+  a{color:#f2c14e}
+  ul{list-style:none;padding:0}
+</style>
+</head>
+<body>
+  <main>
+    <p>Picking a résumé at random…</p>
+    <noscript>
+      <p>Random picking needs JavaScript. Choose one yourself:</p>
+      <ul>
+        <li><a href="/interactive_cv/">VHS media room</a></li>
+        <li><a href="/operation_cv/">Surgery game</a></li>
+        <li><a href="/blanks_cv/">Fill-in-the-blank résumé</a></li>
+        <li><a href="/bureau_cv/">Department of Résumé Services</a></li>
+        <li><a href="/files/Patrick_Myers_resume.pdf">Plain résumé (PDF)</a></li>
+      </ul>
+    </noscript>
+  </main>
+</body>
+</html>
