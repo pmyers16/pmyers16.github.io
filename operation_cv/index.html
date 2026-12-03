@@ -82,6 +82,19 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.ekg path{animation:none;stroke-dashoffset:0}.shake{animation:none}.piece{transition:none}}
+.lose{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
+  background:radial-gradient(ellipse at center,rgba(120,0,0,.82),rgba(20,0,0,.94));animation:redflash .45s steps(2) 4}
+.lose .big{font-family:'Permanent Marker',cursive;font-size:180px;line-height:.9;color:#ff3b30;text-shadow:0 0 30px rgba(255,59,48,.8),6px 6px 0 #2a0000;animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+.lose .why{font-family:'VT323',monospace;font-size:34px;color:#ffd6d2}
+.lose .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.lose .pill{background:#ffffff;color:#5a0000;border-color:#fff;font-size:17px;min-height:50px;padding:0 24px}
+.lose .pill.ghost{background:transparent;color:#fff}
+@keyframes redflash{0%{background:rgba(255,0,0,.9)}100%{background:radial-gradient(ellipse at center,rgba(120,0,0,.82),rgba(20,0,0,.94))}}
+@keyframes slam{0%{transform:scale(3) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+.flat .ekg path{animation:none;stroke-dashoffset:0;stroke:#ff5a4f}
+.portrait .lose .big{font-size:96px}
+.portrait .lose .why{font-size:24px;padding:0 16px}
+@media (prefers-reduced-motion:reduce){.lose,.lose .big{animation:none}}
 /* phones / portrait */
 .portrait #stage-inner{width:420px;height:auto;padding:16px 12px 24px;gap:14px}
 .portrait header{flex-direction:column;align-items:flex-start}
@@ -169,6 +182,15 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     </div>
   </div>
 
+  <div class="lose" id="lose" hidden role="alertdialog" aria-labelledby="lose-title" aria-describedby="lose-why">
+    <div class="big" id="lose-title">YOU LOSE</div>
+    <div class="why" id="lose-why">Four slips. The patient has flatlined.</div>
+    <div class="acts">
+      <button class="pill" id="again" type="button">Scrub in again</button>
+      <a class="pill ghost" href="/files/Patrick_Myers_resume.pdf">Just read the résumé →</a>
+    </div>
+  </div>
+
 </div></div>
 </div>
 
@@ -190,10 +212,11 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     { id: 'about', art: 'badge', x: 178, y: 228, w: 62, h: 70, color: '#f4f1e8', kind: 'ABOUT ME', title: 'Patrick Myers', role: 'Biomedical engineer, D.Eng.', dates: 'Johns Hopkins', summary: '7 years in computational neuroscience, from closed-loop nerve stimulation research to FDA-regulated commercial software. Open to relocating.', links: [{ label: 'pmyers16@jhu.edu', href: 'mailto:pmyers16@jhu.edu' }, { label: 'Google Scholar', href: SCHOLAR }] },
     { id: 'r2', art: 'wave', x: 200, y: 92, w: 120, h: 34, color: '#f2c14e', kind: 'RESEARCH', title: 'Epilepsy, from normal EEG', role: 'Assistant Research Scientist, Neuromedical Control Systems Lab', dates: '2021 – 2023', summary: 'Machine learning on network features of routine scalp EEG to predict epilepsy. Data from 5 clinical centers; prospective tests now at 3.', links: [{ label: 'Annals of Neurology 2024', href: 'https://doi.org/10.1002/ana.27168' }] },
     { id: 'w1', art: 'cloud', x: 272, y: 236, w: 76, h: 52, color: '#ef7a4f', kind: 'WORK', title: 'Neurologic Solutions', role: 'Director of Product Development', dates: '2019 – 2024', summary: 'Turned seizure-onset-zone localization into a cloud product: co-led the FDA 510(k) effort and co-built the Python REST API on AWS.', links: [{ label: 'Company site', href: 'https://www.neurologicsolutions.net/' }] },
-    { id: 'r1', art: 'bolt', x: 232, y: 330, w: 56, h: 124, color: '#f2c14e', kind: 'RESEARCH', title: 'Closed-loop pain relief', role: 'Graduate Research Scientist, Neuromedical Control Systems Lab', dates: '2023 – present', summary: 'Built an in-silico closed-loop nerve stimulation system to normalize pain processing in neuropathic rats, with state-space models of thalamic responses.', links: [{ label: 'CDC 2024 paper', href: 'https://doi.org/10.1109/CDC56724.2024.10885903' }, { label: 'Dissertation', href: DISS }] },
+    { id: 'r1', art: 'bolt', x: 286, y: 650, w: 56, h: 124, color: '#f2c14e', kind: 'RESEARCH', title: 'Closed-loop pain relief', role: 'Graduate Research Scientist, Neuromedical Control Systems Lab', dates: '2023 – present', summary: 'Built an in-silico closed-loop nerve stimulation system to normalize pain processing in neuropathic rats, with state-space models of thalamic responses.', links: [{ label: 'CDC 2024 paper', href: 'https://doi.org/10.1109/CDC56724.2024.10885903' }, { label: 'Dissertation', href: DISS }] },
     { id: 'edu', art: 'cap', x: 172, y: 572, w: 70, h: 56, color: '#7cc4c0', kind: 'EDUCATION', title: 'Johns Hopkins, x3', role: 'B.S. 2018 · M.Eng. 2019 · D.Eng. 2025', dates: 'Biomedical Engineering', summary: 'Dissertation: restoring pain processing in neuropathic chronic pain with closed-loop neuromodulation. Tau Beta Pi; Alpha Eta Mu Beta.', links: [{ label: 'Dissertation', href: DISS }] },
-    { id: 'pubs', art: 'papers', x: 278, y: 618, w: 64, h: 72, color: '#f2c14e', kind: 'PUBLICATIONS', title: 'Selected papers', role: 'Annals of Neurology · Nature Scientific Data', dates: '2021 – 2024', summary: 'Diagnosing epilepsy with dynamic network models (2024); neural fragility after resection (medRxiv); standardizing human brain parcellations (2021).', links: [{ label: 'Google Scholar', href: SCHOLAR }] }
+    { id: 'pubs', art: 'papers', x: 228, y: 352, w: 64, h: 72, color: '#f2c14e', kind: 'PUBLICATIONS', title: 'Selected papers', role: 'Annals of Neurology · Nature Scientific Data', dates: '2021 – 2024', summary: 'Diagnosing epilepsy with dynamic network models (2024); neural fragility after resection (medRxiv); standardizing human brain parcellations (2021).', links: [{ label: 'Google Scholar', href: SCHOLAR }] }
   ];
+  var MAX_SLIPS = 3;    // a fourth slip loses
   var LIFT_MS = 1000;   // hold time before the piece comes free
   var TOL = 9;          // how far (board px) the hand may wander while lifting
 
@@ -306,7 +329,26 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     clearTimeout(hrTimer);
     hrTimer = setTimeout(function () { cav.classList.remove('hot'); $('hr').textContent = 'HR 72'; $('hr').classList.remove('alarm'); mon.classList.remove('alarm-on'); }, 900);
     status();
+    if (slips > MAX_SLIPS) { lose(); return; }
     chartMsg('<div class="big slip">BZZZT!</div><div class="msg">You touched the edge. Hold the piece still until the ring fills, then drag it to the tray.</div>');
+  }
+
+  var FLAT = 'M0 26 H400', BEAT = null;
+  function lose() {
+    clearTimeout(hrTimer);
+    var path = document.querySelector('.ekg path'); BEAT = BEAT || path.getAttribute('d'); path.setAttribute('d', FLAT);
+    $('monitor').classList.remove('alarm-on'); $('monitor').classList.add('flat');
+    $('hr').textContent = 'HR 0'; $('hr').classList.add('alarm');
+    chartMsg('<div class="big slip">FLATLINE</div><div class="msg">Too many slips.</div>');
+    tone(980, 2.2, 'sine', 0.09);
+    $('lose').hidden = false;
+    $('again').focus();
+  }
+  function revive() {
+    if (BEAT) document.querySelector('.ekg path').setAttribute('d', BEAT);
+    $('monitor').classList.remove('flat');
+    $('hr').textContent = 'HR 72'; $('hr').classList.remove('alarm');
+    $('lose').hidden = true;
   }
 
   function extract(c) {
@@ -353,15 +395,17 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
   }
   function status() {
     $('count').textContent = 'Extracted ' + Object.keys(done).length + ' / ' + CASES.length;
-    $('slips').textContent = 'Slips ' + slips;
+    $('slips').textContent = 'Slips ' + slips + ' / ' + MAX_SLIPS;
   }
   function intro() {
     chartMsg('<div class="kind">PATIENT CHART</div><div class="big">P. Myers</div>' +
       '<div class="msg">Six pieces of a career are lodged in this patient. Press and hold one until the green ring fills, keeping perfectly still, then drag it to the specimen tray to read it.</div>' +
-      '<div class="msg">Wobble before it lifts and the alarm goes off. Keyboard: Tab to a piece and press Enter.</div>');
+      '<div class="msg">Wobble before it lifts and the alarm goes off. Three slips are allowed; a fourth and you lose. Keyboard: Tab to a piece and press Enter.</div>');
   }
 
-  $('reset').addEventListener('click', function () { done = {}; slips = 0; shown = null; build(); renderTray(); status(); intro(); });
+  function newPatient() { revive(); done = {}; slips = 0; shown = null; build(); renderTray(); status(); intro(); }
+  $('reset').addEventListener('click', newPatient);
+  $('again').addEventListener('click', newPatient);
   $('sound').addEventListener('click', function () {
     soundOn = !soundOn; this.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); this.setAttribute('aria-pressed', soundOn);
   });
