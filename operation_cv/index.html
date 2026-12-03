@@ -95,6 +95,21 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .portrait .lose .big{font-size:96px}
 .portrait .lose .why{font-size:24px;padding:0 16px}
 @media (prefers-reduced-motion:reduce){.lose,.lose .big{animation:none}}
+.win{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  background:radial-gradient(circle at 50% 38%,rgba(120,92,20,.97),rgba(8,22,20,.97) 55%)}
+.win .ribbon{width:300px;height:400px;animation:pin .7s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.win .ribbon .spin{transform-origin:150px 140px;animation:shine 6s linear infinite}
+.win .title{font-family:'Permanent Marker',cursive;font-size:72px;line-height:1;color:#ffd84d;text-shadow:0 0 24px rgba(255,216,77,.6),4px 4px 0 #6b4a00}
+.win .why{font-family:'VT323',monospace;font-size:30px;color:#fff3c4}
+.win .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.win .pill{background:#ffd84d;color:#3d2a00;border-color:#ffd84d;font-size:17px;min-height:50px;padding:0 24px}
+.win .pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+@keyframes pin{0%{transform:translateY(-120%) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shine{to{transform:rotate(360deg)}}
+.portrait .win .ribbon{width:200px;height:266px}
+.portrait .win .title{font-size:44px}
+.portrait .win .why{font-size:22px;padding:0 16px}
+@media (prefers-reduced-motion:reduce){.win .ribbon,.win .ribbon .spin{animation:none}}
 /* phones / portrait */
 .portrait #stage-inner{width:420px;height:auto;padding:16px 12px 24px;gap:14px}
 .portrait header{flex-direction:column;align-items:flex-start}
@@ -179,6 +194,27 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
         <div class="tray-head"><span>Specimen tray</span><span id="trayhint">Press and hold a piece until the ring fills, then drag it here.</span></div>
         <div class="tray-well" id="tray"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="win" id="win" hidden role="alertdialog" aria-labelledby="win-title" aria-describedby="win-why">
+    <svg class="ribbon" viewBox="0 0 300 400" aria-hidden="true">
+      <path d="M104 190 L60 380 L100 350 L130 392 L150 210 Z" fill="#c8961e" stroke="#7a5600" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M196 190 L240 380 L200 350 L170 392 L150 210 Z" fill="#e0ad2c" stroke="#7a5600" stroke-width="4" stroke-linejoin="round"/>
+      <g class="spin">
+        <path d="M150 20 l14 22 l25 -8 l3 26 l26 2 l-7 25 l23 13 l-17 19 l17 19 l-23 13 l7 25 l-26 2 l-3 26 l-25 -8 l-14 22 l-14 -22 l-25 8 l-3 -26 l-26 -2 l7 -25 l-23 -13 l17 -19 l-17 -19 l23 -13 l-7 -25 l26 -2 l3 -26 l25 8 Z" fill="#f2c14e" stroke="#7a5600" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <circle cx="150" cy="140" r="78" fill="#ffd84d" stroke="#7a5600" stroke-width="4"/>
+      <circle cx="150" cy="140" r="64" fill="none" stroke="#c8961e" stroke-width="3" stroke-dasharray="6 6"/>
+      <text x="150" y="128" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#5a3d00" letter-spacing="2">STEADY</text>
+      <text x="150" y="156" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#5a3d00" letter-spacing="2">HANDS</text>
+      <text x="150" y="182" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#7a5600" letter-spacing="3">0 SLIPS</text>
+    </svg>
+    <div class="title" id="win-title">PERFECT SURGERY</div>
+    <div class="why" id="win-why">All 6 pieces out, not a single slip. The patient is doing great.</div>
+    <div class="acts">
+      <button class="pill" id="winclose" type="button">Read the charts</button>
+      <button class="pill ghost" id="winagain" type="button">Scrub in again</button>
     </div>
   </div>
 
@@ -344,7 +380,13 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     $('lose').hidden = false;
     $('again').focus();
   }
+  function win() {
+    [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { tone(f, i === 3 ? 0.6 : 0.16, 'triangle', 0.09); }, i * 140); });
+    $('win').hidden = false;
+    $('winclose').focus();
+  }
   function revive() {
+    $('win').hidden = true;
     if (BEAT) document.querySelector('.ekg path').setAttribute('d', BEAT);
     $('monitor').classList.remove('flat');
     $('hr').textContent = 'HR 72'; $('hr').classList.remove('alarm');
@@ -358,6 +400,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
     els[c.id].cav.setAttribute('class', 'cav done');
     winSound();
     renderTray(); status(); show(c.id);
+    if (slips === 0 && Object.keys(done).length === CASES.length) { setTimeout(win, 500); return; }
     if (room.classList.contains('portrait')) $('monitor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -406,6 +449,8 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
   function newPatient() { revive(); done = {}; slips = 0; shown = null; build(); renderTray(); status(); intro(); }
   $('reset').addEventListener('click', newPatient);
   $('again').addEventListener('click', newPatient);
+  $('winagain').addEventListener('click', newPatient);
+  $('winclose').addEventListener('click', function () { $('win').hidden = true; });
   $('sound').addEventListener('click', function () {
     soundOn = !soundOn; this.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); this.setAttribute('aria-pressed', soundOn);
   });
