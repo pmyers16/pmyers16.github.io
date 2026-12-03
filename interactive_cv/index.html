@@ -55,6 +55,8 @@ a{color:#f3e6cc}a:hover{color:#ffffff}
 @media (prefers-reduced-motion:reduce){.draw,.orbit,.slide,.hops,.credits,.blink,.appear{animation:none}.draw{stroke-dashoffset:0}.credits{transform:translateY(20px)}.scan,.roll,.boil,.pop,.walk,.bob,.paperin{animation:none}.trail{animation:none;stroke-dashoffset:0}.drive{animation:none;transform:translate(80px,267px)}.tape{transition:none}}
 .vbtn:disabled{opacity:.45;cursor:not-allowed}
 .osd{animation:gone .1s steps(1,end) 2s forwards}
+.playall:hover{background:rgba(255,255,255,.2) !important}
+.portrait .playall{font-size:22px !important;min-height:40px !important;margin-top:10px !important}
 #play{overflow-y:auto}
 .tape{width:44px;height:220px;flex-shrink:0;border:none;border-radius:3px;padding:10px 6px;background:linear-gradient(90deg,#0d0d0d,#1c1c1c 40%,#0f0f0f);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:2px 0 0 rgba(0,0,0,.5)}
 .tape .label{flex:1;width:100%;border-radius:2px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:'Permanent Marker',cursive;font-size:15px;color:#1a1a1a;white-space:nowrap}
@@ -132,6 +134,7 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
                     <div class="ch" style="position: absolute; top: 26px; left: 36px; font-size: 34px">CH 03</div>
                     <div class="insert" style="font-size: 78px; line-height: 1">INSERT TAPE</div>
                     <div class="hint" style="font-size: 28px; opacity: .85">pick a tape from the rack</div>
+                    <button class="vbtn playall" id="playall" type="button" style="margin-top: 18px; min-height: 48px; padding: 0 22px; border: 3px solid #ffffff; border-radius: 6px; background: rgba(255,255,255,.08); color: #ffffff; font-family: 'VT323', monospace; font-size: 32px; letter-spacing: .06em; cursor: pointer; text-shadow: inherit">▶ PLAY ALL</button>
                   </div>
 
                   <div id="play" hidden aria-live="polite" class="glow" style="position: absolute; inset: 0; box-sizing: border-box; padding: 28px 42px; display: flex; flex-direction: column; gap: 10px; font-family: 'VT323', monospace; color: #ffffff">
@@ -248,11 +251,20 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
   var STORIES = { about: [2800, 6000, 6200, 7200, 6400], skill: [5600, 6200, 5800, 6600, 6800], r1: [6000, 6800, 6400], r2: [5600, 6400, 6400], w1: [6200, 6200, 6200], edu: [5600, 6600], pubs: [8200, 6200] };
   var PAPERS = ['#f2c14e', '#ef7a4f', '#7cc4c0', '#fffaf0', '#c0281b', '#3e6fb0'];
   var storyEl = $('story'), slot = $('scene-slot');
+  var allMode = false, CARD_MS = 7000; // PLAY ALL: how long each info card stays up
   function runFrom(i) {
     clearTimeout(timer);
     var ms = sel && STORIES[sel];
-    if (!ms || i >= ms.length) return;
+    if (!ms) return;
+    if (i >= ms.length) { if (allMode) timer = setTimeout(nextTape, CARD_MS); return; }
     timer = setTimeout(function () { scene = i + 1; showScene(); runFrom(i + 1); }, ms[i]);
+  }
+  function tapeIndex() { for (var k = 0; k < TAPES.length; k++) if (TAPES[k].id === sel) return k; return -1; }
+  function nextTape() {
+    clearTimeout(timer);
+    var next = TAPES[tapeIndex() + 1];
+    if (!next) { allMode = false; render(); return; }
+    sel = next.id; scene = 0; render(); runFrom(0);
   }
   function inStory() { var ms = sel && STORIES[sel]; return !!ms && scene < ms.length; }
   function showScene() {
@@ -310,14 +322,14 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
       vhs.className = 'vhs';
       vhs.textContent = 'VHS';
       b.appendChild(lab); b.appendChild(vhs);
-      b.addEventListener('click', function () { sel = x.id; scene = 0; render(); runFrom(0); });
+      b.addEventListener('click', function () { allMode = false; sel = x.id; scene = 0; render(); runFrom(0); });
       rack.appendChild(b);
     });
     screen.style.background = t ? '#0b0f1a' : '#2340c8';
     idle.hidden = !!t;
     $('led').style.background = t ? '#ff4a3d' : '#5a1a16';
     $('led').style.boxShadow = '0 0 8px ' + (t ? '#ff4a3d' : '#5a1a16');
-    $('vcr').textContent = t ? 'PLAY 0:01' : '--:--';
+    $('vcr').textContent = t ? (allMode ? 'ALL ' + (tapeIndex() + 1) + '/' + TAPES.length : 'PLAY 0:01') : '--:--';
     $('slot').textContent = t ? 'TAPE IN · ' + t.label : 'INSERT TAPE';
     if (t) {
       $('t-kind').textContent = t.kind;
@@ -337,11 +349,13 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
     }
     showScene();
   }
-  $('eject').addEventListener('click', function () { clearTimeout(timer); sel = null; scene = 0; render(); });
+  $('eject').addEventListener('click', function () { clearTimeout(timer); allMode = false; sel = null; scene = 0; render(); });
+  $('playall').addEventListener('click', function () { allMode = true; sel = TAPES[0].id; scene = 0; render(); runFrom(0); });
   $('rew').addEventListener('click', function () { if (!sel) return; scene = 0; showScene(); runFrom(0); });
   $('ff').addEventListener('click', function () {
     if (!sel) return;
-    scene = Math.min(STORIES[sel].length, scene + 1); showScene(); runFrom(scene);
+    if (!inStory()) { if (allMode) nextTape(); return; }
+    scene += 1; showScene(); runFrom(scene);
   });
   render();
 
