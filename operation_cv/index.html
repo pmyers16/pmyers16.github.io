@@ -1,0 +1,391 @@
+---
+layout: null
+sitemap: false
+permalink: /operation_cv/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Patrick Myers · Surgical CV</title>
+<meta name="description" content="Patrick Myers's research and work as a steady-hands surgery game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#1d3b39}
+a{color:#bff7d6}a:hover{color:#ffffff}
+[hidden]{display:none !important}
+.room{min-height:100vh;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow-x:hidden;font-family:'Space Grotesk',system-ui,sans-serif;color:#eaf4f1;
+  background:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px) 0 0/56px 56px,radial-gradient(ellipse at 35% 30%,#3d6f69,#1d3b39 70%)}
+#stage{position:relative;flex-shrink:0}
+#stage-inner{position:absolute;top:0;left:0;width:1360px;height:900px;transform-origin:0 0;box-sizing:border-box;padding:24px 40px 28px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.plaque{background:#f4f7f6;color:#17302e;border-radius:8px;padding:10px 20px;box-shadow:0 6px 0 rgba(0,0,0,.3);border-left:10px solid #2f8f7d}
+.plaque .name{font-family:'Permanent Marker',cursive;font-size:30px;line-height:1.1}
+.plaque .sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#3c5653}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(6,20,19,.55);border:1px solid rgba(234,244,241,.35);color:#eaf4f1;font:600 15px 'Space Grotesk',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.pill:hover{background:rgba(6,20,19,.8)}
+.layout{flex:1;display:flex;gap:36px;min-height:0}
+/* operating table */
+.table{flex:0 0 auto;width:520px;box-sizing:border-box;padding:18px;border-radius:26px;background:linear-gradient(160deg,#d9dee3,#9aa3ab);box-shadow:inset 0 2px 0 #fff,0 18px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.drape{width:100%;height:100%;border-radius:16px;background:repeating-linear-gradient(45deg,#2f7d6d 0 14px,#2b7364 14px 28px);box-shadow:inset 0 0 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.board{position:relative;height:96%;aspect-ratio:520/840;touch-action:none}
+.board svg.body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cav{fill:#3a1418;stroke:#c7ccd3;stroke-width:5;transition:stroke .15s}
+.cav.hot{stroke:#ff3b30}
+.cav.done{fill:#2a0e11;stroke:#8d949c}
+.piece{position:absolute;padding:0;border:none;background:none;cursor:grab;touch-action:none;transition:transform .25s ease;-webkit-tap-highlight-color:transparent}
+.piece svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.piece:focus-visible{outline:3px solid #ffd84d;outline-offset:6px;border-radius:8px}
+.piece.drag{transition:none;cursor:grabbing;z-index:5}
+.piece.lifted svg{filter:drop-shadow(0 14px 10px rgba(0,0,0,.45))}
+.piece.lifted{z-index:6}
+.ring{position:absolute;inset:-16px;border-radius:50%;pointer-events:none;display:none;
+  background:conic-gradient(#6ef2a0 calc(var(--p,0) * 1turn),rgba(255,255,255,.18) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.piece.lifting .ring{display:block}
+/* right side */
+.side{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.monitor{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px;padding:16px;background:linear-gradient(#3a3f45,#24282c);box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.screen{position:relative;flex:1;min-height:0;border-radius:10px;background:#04120c;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.8);font-family:'VT323',monospace;color:#6ef2a0}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px)}
+.vitals{display:flex;align-items:center;gap:16px;padding:10px 18px 0;font-size:24px}
+.vitals .hr{color:#6ef2a0;min-width:110px}
+.vitals .hr.alarm{color:#ff5a4f}
+.ekg{flex:1;height:44px}
+.ekg path{fill:none;stroke:#6ef2a0;stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900;animation:sweep 2.4s linear infinite}
+.alarm-on .ekg path{stroke:#ff5a4f;animation-duration:.8s}
+@keyframes sweep{to{stroke-dashoffset:0}}
+.chart{padding:8px 26px 18px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;position:absolute;inset:56px 0 0 0}
+.chart .kind{font-size:24px;letter-spacing:.08em}
+.chart .title{font-size:44px;line-height:1;color:#ffffff}
+.chart .role{font-size:24px;line-height:1.1;color:#c9f5dc}
+.chart .summary{font-size:23px;line-height:1.15;color:#c9f5dc}
+.chart .links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:23px;margin-top:4px}
+.chart .big{font-size:48px;color:#fff;line-height:1}
+.chart .msg{font-size:24px;color:#c9f5dc}
+.slip{color:#ff5a4f}
+.statusbar{display:flex;justify-content:space-between;gap:12px;padding:10px 6px 0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#cfd6dc}
+.tray{flex:0 0 auto;border-radius:18px;padding:14px 18px;background:linear-gradient(160deg,#e3e7eb,#a7b0b8);box-shadow:0 14px 24px rgba(0,0,0,.4);color:#17302e}
+.tray-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tray-head span:last-child{font-weight:400;letter-spacing:0;text-transform:none;color:#2c4442}
+.tray-well{margin-top:10px;min-height:92px;border-radius:12px;background:linear-gradient(#b9c1c8,#d5dadf);box-shadow:inset 0 4px 10px rgba(0,0,0,.25);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;transition:box-shadow .15s}
+.tray-well.over{box-shadow:inset 0 4px 10px rgba(0,0,0,.25),0 0 0 4px #6ef2a0}
+.tray-well .empty{font-size:14px;color:#3c5653}
+.titem{width:64px;height:64px;border:none;border-radius:10px;background:rgba(255,255,255,.45);padding:8px;cursor:pointer}
+.titem svg{width:100%;height:100%}
+.titem:focus-visible{outline:3px solid #2f8f7d;outline-offset:2px}
+.titem.on{background:#ffffff;box-shadow:0 0 0 3px #2f8f7d}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.ekg path{animation:none;stroke-dashoffset:0}.shake{animation:none}.piece{transition:none}}
+/* phones / portrait */
+.portrait #stage-inner{width:420px;height:auto;padding:16px 12px 24px;gap:14px}
+.portrait header{flex-direction:column;align-items:flex-start}
+.portrait .plaque .name{font-size:26px}
+.portrait .layout{flex-direction:column;gap:14px}
+.portrait .side{display:contents}
+.portrait .monitor{order:1;height:330px;flex:none;padding:10px}
+.portrait .table{order:2;width:100%;height:600px;padding:12px}
+.portrait .tray{order:3}
+.portrait .vitals{font-size:20px;padding:8px 12px 0}
+.portrait .chart{inset:48px 0 0 0;padding:6px 16px 14px;gap:5px}
+.portrait .chart .title,.portrait .chart .big{font-size:30px}
+.portrait .chart .kind{font-size:18px}
+.portrait .chart .role,.portrait .chart .summary,.portrait .chart .links,.portrait .chart .msg{font-size:18px}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+<div id="stage"><div id="stage-inner">
+
+  <header>
+    <div class="plaque">
+      <div class="name">Patrick Myers</div>
+      <div class="sub">Biomedical engineer · steady hands required</div>
+    </div>
+    <div class="hbtns">
+      <button class="pill" id="sound" type="button" aria-pressed="true">Sound: on</button>
+      <button class="pill" id="reset" type="button">New patient</button>
+      <a class="pill" href="/files/Patrick_Myers_resume.pdf">Skip to plain résumé →</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="table">
+      <div class="drape">
+        <div class="board" id="board">
+          <svg class="body" viewBox="0 0 520 840" aria-hidden="true">
+            <defs>
+              <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <rect width="22" height="22" fill="#a9d0ee"/>
+                <circle cx="6" cy="6" r="3" fill="#7fb2dc"/><circle cx="17" cy="17" r="3" fill="#7fb2dc"/>
+              </pattern>
+            </defs>
+            <g stroke="#b9805a" stroke-width="3" fill="#f1c7a0">
+              <rect x="96" y="205" width="52" height="300" rx="26"/>
+              <rect x="372" y="205" width="52" height="300" rx="26"/>
+              <circle cx="122" cy="512" r="28"/>
+              <circle cx="398" cy="512" r="28"/>
+              <rect x="160" y="480" width="92" height="330" rx="40"/>
+              <rect x="268" y="480" width="92" height="330" rx="40"/>
+              <ellipse cx="200" cy="816" rx="44" ry="18"/>
+              <ellipse cx="320" cy="816" rx="44" ry="18"/>
+              <rect x="236" y="170" width="48" height="36"/>
+              <circle cx="260" cy="105" r="78"/>
+            </g>
+            <path d="M186 80 A78 78 0 0 1 334 80 Z" fill="#3e8fd0" stroke="#2c6d9f" stroke-width="3"/>
+            <rect x="182" y="72" width="156" height="14" rx="7" fill="#5aa6e0" stroke="#2c6d9f" stroke-width="3"/>
+            <g fill="none" stroke="#7a4b2e" stroke-width="4" stroke-linecap="round">
+              <path d="M222 146 q10 8 20 0"/><path d="M278 146 q10 8 20 0"/>
+              <path d="M244 166 q16 12 32 0"/>
+            </g>
+            <rect x="146" y="190" width="228" height="360" rx="56" fill="url(#dots)" stroke="#5f8fb8" stroke-width="3"/>
+            <path d="M226 190 L260 226 L294 190" fill="none" stroke="#5f8fb8" stroke-width="3"/>
+            <g id="cavities"></g>
+          </svg>
+          <div id="pieces"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="monitor" id="monitor">
+        <div class="screen">
+          <div class="vitals"><span class="hr" id="hr">HR 72</span>
+            <svg class="ekg" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 H60 l8 -4 l8 4 H120 l6 10 l8 -34 l8 40 l6 -16 H200 l8 -4 l8 4 H280 l6 10 l8 -34 l8 40 l6 -16 H400"/></svg>
+          </div>
+          <div class="chart" id="chart" aria-live="polite"></div>
+        </div>
+        <div class="statusbar"><span id="count">Extracted 0 / 6</span><span id="slips">Slips 0</span></div>
+      </div>
+      <div class="tray">
+        <div class="tray-head"><span>Specimen tray</span><span id="trayhint">Press and hold a piece until the ring fills, then drag it here.</span></div>
+        <div class="tray-well" id="tray"></div>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+</div>
+
+<script>
+(function () {
+  var SCHOLAR = 'https://scholar.google.com/citations?user=HjXiQD8AAAAJ';
+  var DISS = 'https://jscholarship.library.jhu.edu/handle/1774.2/71951';
+  var NS = 'http://www.w3.org/2000/svg';
+  // Piece art, drawn in each piece's own box. Colors: research yellow, work orange, education teal, about cream.
+  var ART = {
+    wave: '<svg viewBox="0 0 120 34"><polyline points="6,17 18,17 26,5 36,29 46,9 56,25 66,13 76,21 86,17 114,17" fill="none" stroke="#a8781a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><polyline points="6,17 18,17 26,5 36,29 46,9 56,25 66,13 76,21 86,17 114,17" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    badge: '<svg viewBox="0 0 62 70"><rect x="3" y="3" width="56" height="64" rx="8" fill="#f4f1e8" stroke="#9a9384" stroke-width="3"/><rect x="22" y="3" width="18" height="7" rx="2" fill="#9a9384"/><circle cx="31" cy="28" r="9" fill="#2f8f7d"/><rect x="15" y="44" width="32" height="5" rx="2" fill="#9a9384"/><rect x="19" y="54" width="24" height="5" rx="2" fill="#c4bdae"/></svg>',
+    cloud: '<svg viewBox="0 0 76 52"><path d="M18 46 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a14 14 0 0 1 14 18 a10 10 0 0 1 -4 16 Z" fill="#ef7a4f" stroke="#a84a28" stroke-width="3" stroke-linejoin="round"/><path d="M26 34 h24 M30 26 h16" stroke="#ffd3c2" stroke-width="3" stroke-linecap="round"/></svg>',
+    bolt: '<svg viewBox="0 0 56 124"><path d="M34 3 L6 70 H26 L18 121 L50 46 H30 L42 3 Z" fill="#f2c14e" stroke="#a8781a" stroke-width="3" stroke-linejoin="round"/></svg>',
+    cap: '<svg viewBox="0 0 70 56"><path d="M35 4 L67 18 L35 32 L3 18 Z" fill="#7cc4c0" stroke="#3f8a86" stroke-width="3" stroke-linejoin="round"/><path d="M15 24 V38 q20 12 40 0 V24 L35 33 Z" fill="#5fb0ab" stroke="#3f8a86" stroke-width="3" stroke-linejoin="round"/><path d="M60 21 V40" stroke="#3f8a86" stroke-width="3"/><circle cx="60" cy="43" r="4" fill="#f2c14e"/></svg>',
+    papers: '<svg viewBox="0 0 64 72"><rect x="14" y="3" width="46" height="58" rx="4" fill="#e9d89a" stroke="#a8781a" stroke-width="3"/><rect x="4" y="11" width="46" height="58" rx="4" fill="#f2c14e" stroke="#a8781a" stroke-width="3"/><path d="M12 26 h30 M12 35 h30 M12 44 h22" stroke="#a8781a" stroke-width="3" stroke-linecap="round"/></svg>'
+  };
+  var CASES = [
+    { id: 'about', art: 'badge', x: 178, y: 228, w: 62, h: 70, color: '#f4f1e8', kind: 'ABOUT ME', title: 'Patrick Myers', role: 'Biomedical engineer, D.Eng.', dates: 'Johns Hopkins', summary: '7 years in computational neuroscience, from closed-loop nerve stimulation research to FDA-regulated commercial software. Open to relocating.', links: [{ label: 'pmyers16@jhu.edu', href: 'mailto:pmyers16@jhu.edu' }, { label: 'Google Scholar', href: SCHOLAR }] },
+    { id: 'r2', art: 'wave', x: 200, y: 92, w: 120, h: 34, color: '#f2c14e', kind: 'RESEARCH', title: 'Epilepsy, from normal EEG', role: 'Assistant Research Scientist, Neuromedical Control Systems Lab', dates: '2021 – 2023', summary: 'Machine learning on network features of routine scalp EEG to predict epilepsy. Data from 5 clinical centers; prospective tests now at 3.', links: [{ label: 'Annals of Neurology 2024', href: 'https://doi.org/10.1002/ana.27168' }] },
+    { id: 'w1', art: 'cloud', x: 272, y: 236, w: 76, h: 52, color: '#ef7a4f', kind: 'WORK', title: 'Neurologic Solutions', role: 'Director of Product Development', dates: '2019 – 2024', summary: 'Turned seizure-onset-zone localization into a cloud product: co-led the FDA 510(k) effort and co-built the Python REST API on AWS.', links: [{ label: 'Company site', href: 'https://www.neurologicsolutions.net/' }] },
+    { id: 'r1', art: 'bolt', x: 232, y: 330, w: 56, h: 124, color: '#f2c14e', kind: 'RESEARCH', title: 'Closed-loop pain relief', role: 'Graduate Research Scientist, Neuromedical Control Systems Lab', dates: '2023 – present', summary: 'Built an in-silico closed-loop nerve stimulation system to normalize pain processing in neuropathic rats, with state-space models of thalamic responses.', links: [{ label: 'CDC 2024 paper', href: 'https://doi.org/10.1109/CDC56724.2024.10885903' }, { label: 'Dissertation', href: DISS }] },
+    { id: 'edu', art: 'cap', x: 172, y: 572, w: 70, h: 56, color: '#7cc4c0', kind: 'EDUCATION', title: 'Johns Hopkins, x3', role: 'B.S. 2018 · M.Eng. 2019 · D.Eng. 2025', dates: 'Biomedical Engineering', summary: 'Dissertation: restoring pain processing in neuropathic chronic pain with closed-loop neuromodulation. Tau Beta Pi; Alpha Eta Mu Beta.', links: [{ label: 'Dissertation', href: DISS }] },
+    { id: 'pubs', art: 'papers', x: 278, y: 618, w: 64, h: 72, color: '#f2c14e', kind: 'PUBLICATIONS', title: 'Selected papers', role: 'Annals of Neurology · Nature Scientific Data', dates: '2021 – 2024', summary: 'Diagnosing epilepsy with dynamic network models (2024); neural fragility after resection (medRxiv); standardizing human brain parcellations (2021).', links: [{ label: 'Google Scholar', href: SCHOLAR }] }
+  ];
+  var LIFT_MS = 1000;   // hold time before the piece comes free
+  var TOL = 9;          // how far (board px) the hand may wander while lifting
+
+  var $ = function (id) { return document.getElementById(id); };
+  var room = $('room');
+  var board = $('board'), piecesEl = $('pieces'), cavG = $('cavities'), tray = $('tray'), chart = $('chart');
+  var done = {}, slips = 0, shown = null, soundOn = true, actx = null, hrTimer = null;
+  var els = {};
+
+  // ---------- sound ----------
+  function tone(freq, dur, type, vol) {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = freq; g.gain.value = vol;
+      o.connect(g); g.connect(actx.destination);
+      o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur); o.stop(actx.currentTime + dur);
+    } catch (e) {}
+  }
+  function buzzSound() { tone(110, 0.45, 'sawtooth', 0.12); tone(116, 0.45, 'square', 0.05); }
+  function winSound() { tone(660, 0.12, 'sine', 0.08); setTimeout(function () { tone(990, 0.18, 'sine', 0.08); }, 110); }
+
+  // ---------- build board ----------
+  function build() {
+    cavG.innerHTML = ''; piecesEl.innerHTML = ''; els = {};
+    CASES.forEach(function (c) {
+      var r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', c.x - 10); r.setAttribute('y', c.y - 10);
+      r.setAttribute('width', c.w + 20); r.setAttribute('height', c.h + 20);
+      r.setAttribute('rx', 16); r.setAttribute('class', 'cav' + (done[c.id] ? ' done' : ''));
+      cavG.appendChild(r);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'piece';
+      b.setAttribute('aria-label', 'Extract: ' + c.kind.toLowerCase() + ', ' + c.title);
+      b.style.left = (c.x / 520 * 100) + '%'; b.style.top = (c.y / 840 * 100) + '%';
+      b.style.width = (c.w / 520 * 100) + '%'; b.style.height = (c.h / 840 * 100) + '%';
+      b.innerHTML = ART[c.art] + '<span class="ring"></span>';
+      b.hidden = !!done[c.id];
+      piecesEl.appendChild(b);
+      els[c.id] = { btn: b, cav: r };
+      wire(c, b);
+    });
+  }
+
+  // ---------- the operation ----------
+  function wire(c, b) {
+    var st = null; // {mode, x0, y0, t0, k, raf}
+    function local(e) { // convert screen px to the board's own px
+      var k = board.getBoundingClientRect().width / board.offsetWidth;
+      return { x: e.clientX / k, y: e.clientY / k, k: k };
+    }
+    function setT(dx, dy) { b.style.transform = 'translate(' + dx + 'px,' + dy + 'px)' + (st && st.mode === 'carry' ? ' scale(1.15)' : ''); }
+    function overTray(e) { var r = tray.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+    function tick() {
+      if (!st || st.mode !== 'lift') return;
+      var p = Math.min(1, (performance.now() - st.t0) / LIFT_MS);
+      b.style.setProperty('--p', p);
+      if (p >= 1) { st.mode = 'carry'; b.classList.remove('lifting'); b.classList.add('lifted'); tone(520, 0.08, 'sine', 0.06); setT(st.dx, st.dy); return; }
+      st.raf = requestAnimationFrame(tick);
+    }
+    function end() { if (st && st.raf) cancelAnimationFrame(st.raf); st = null; b.classList.remove('drag', 'lifting', 'lifted'); b.style.setProperty('--p', 0); }
+    function back() { end(); b.style.transform = ''; }
+
+    b.addEventListener('pointerdown', function (e) {
+      if (done[c.id] || e.button > 0) return;
+      e.preventDefault();
+      b.setPointerCapture(e.pointerId);
+      var L = local(e);
+      st = { mode: 'lift', x0: L.x, y0: L.y, t0: performance.now(), dx: 0, dy: 0 };
+      b.classList.add('drag', 'lifting');
+      st.raf = requestAnimationFrame(tick);
+    });
+    b.addEventListener('pointermove', function (e) {
+      if (!st) return;
+      var L = local(e), dx = L.x - st.x0, dy = L.y - st.y0;
+      st.dx = dx; st.dy = dy;
+      if (st.mode === 'lift') {
+        if (Math.hypot(dx, dy) > TOL) { back(); slip(c); return; }
+        setT(dx, dy);
+      } else {
+        setT(dx, dy);
+        tray.classList.toggle('over', overTray(e));
+      }
+    });
+    function up(e) {
+      if (!st) return;
+      var carried = st.mode === 'carry';
+      tray.classList.remove('over');
+      var phone = room.classList.contains('portrait');
+      if (carried && (overTray(e) || (phone && Math.hypot(st.dx, st.dy) > 45))) { end(); extract(c); }
+      else back(); // let go too early, or dropped off the tray: piece settles back in place
+    }
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', function () { tray.classList.remove('over'); back(); });
+    b.addEventListener('lostpointercapture', function () { if (st) back(); });
+    // Keyboard: a careful surgeon never slips.
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); extract(c); }
+    });
+  }
+
+  function slip(c) {
+    slips++;
+    buzzSound();
+    var cav = els[c.id].cav; cav.classList.add('hot');
+    var mon = $('monitor'); mon.classList.remove('shake'); void mon.offsetWidth; mon.classList.add('shake');
+    board.classList.remove('shake'); void board.offsetWidth; board.classList.add('shake');
+    $('hr').textContent = 'HR 141'; $('hr').classList.add('alarm'); mon.classList.add('alarm-on');
+    clearTimeout(hrTimer);
+    hrTimer = setTimeout(function () { cav.classList.remove('hot'); $('hr').textContent = 'HR 72'; $('hr').classList.remove('alarm'); mon.classList.remove('alarm-on'); }, 900);
+    status();
+    chartMsg('<div class="big slip">BZZZT!</div><div class="msg">You touched the edge. Hold the piece still until the ring fills, then drag it to the tray.</div>');
+  }
+
+  function extract(c) {
+    if (done[c.id]) { show(c.id); return; }
+    done[c.id] = true;
+    els[c.id].btn.hidden = true;
+    els[c.id].cav.setAttribute('class', 'cav done');
+    winSound();
+    renderTray(); status(); show(c.id);
+    if (room.classList.contains('portrait')) $('monitor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---------- monitor + tray ----------
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function chartMsg(html) { chart.innerHTML = html; chart.scrollTop = 0; }
+  function show(id) {
+    shown = id;
+    var c = CASES.filter(function (x) { return x.id === id; })[0];
+    var links = c.links.map(function (l) {
+      var ext = /^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + l.href + '"' + ext + '>' + esc(l.label) + ' ↗</a>';
+    }).join('');
+    var all = Object.keys(done).length === CASES.length;
+    chartMsg('<div class="kind" style="color:' + c.color + '">' + c.kind + '</div>' +
+      '<div class="title">' + esc(c.title) + '</div>' +
+      '<div class="role">' + esc(c.role) + ' · ' + esc(c.dates) + '</div>' +
+      '<div class="summary">' + esc(c.summary) + '</div>' +
+      '<div class="links">' + links + '</div>' +
+      (all ? '<div class="msg" style="margin-top:10px;color:#fff">All 6 removed, ' + slips + ' slip' + (slips === 1 ? '' : 's') + '. Patient discharged. <a href="/files/Patrick_Myers_resume.pdf">Full résumé ↗</a></div>' : ''));
+    [].forEach.call(tray.querySelectorAll('.titem'), function (t) { t.classList.toggle('on', t.dataset.id === id); });
+  }
+  function renderTray() {
+    tray.innerHTML = '';
+    var ids = CASES.filter(function (c) { return done[c.id]; });
+    if (!ids.length) { tray.innerHTML = '<span class="empty">Empty. Removed pieces land here; tap one to read its chart again.</span>'; return; }
+    ids.forEach(function (c) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'titem' + (shown === c.id ? ' on' : ''); t.dataset.id = c.id;
+      t.setAttribute('aria-label', 'Read chart: ' + c.title);
+      t.innerHTML = ART[c.art];
+      t.addEventListener('click', function () { show(c.id); });
+      tray.appendChild(t);
+    });
+  }
+  function status() {
+    $('count').textContent = 'Extracted ' + Object.keys(done).length + ' / ' + CASES.length;
+    $('slips').textContent = 'Slips ' + slips;
+  }
+  function intro() {
+    chartMsg('<div class="kind">PATIENT CHART</div><div class="big">P. Myers</div>' +
+      '<div class="msg">Six pieces of a career are lodged in this patient. Press and hold one until the green ring fills, keeping perfectly still, then drag it to the specimen tray to read it.</div>' +
+      '<div class="msg">Wobble before it lifts and the alarm goes off. Keyboard: Tab to a piece and press Enter.</div>');
+  }
+
+  $('reset').addEventListener('click', function () { done = {}; slips = 0; shown = null; build(); renderTray(); status(); intro(); });
+  $('sound').addEventListener('click', function () {
+    soundOn = !soundOn; this.textContent = 'Sound: ' + (soundOn ? 'on' : 'off'); this.setAttribute('aria-pressed', soundOn);
+  });
+
+  build(); renderTray(); status(); intro();
+
+  // ---------- fit the room to the window ----------
+  var stage = $('stage'), inner = $('stage-inner');
+  function fit() {
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var portrait = vw < 900 || vw / vh < 0.9;
+    room.classList.toggle('portrait', portrait);
+    $('trayhint').textContent = portrait ? 'Hold a piece until the ring fills, then pull it out.' : 'Press and hold a piece until the ring fills, then drag it here.';
+    var W, H, sc;
+    if (portrait) { W = 420; H = inner.offsetHeight; sc = Math.min(vw / W, Math.max(vh / H, 1)); }
+    else { W = 1360; H = 900; sc = Math.min(vw / W, vh / H); }
+    inner.style.transform = 'scale(' + sc + ')';
+    stage.style.width = W * sc + 'px';
+    stage.style.height = H * sc + 'px';
+  }
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
+</body>
+</html>
