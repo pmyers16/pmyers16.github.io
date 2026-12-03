@@ -259,12 +259,29 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
     if (i >= ms.length) { if (allMode) timer = setTimeout(nextTape, CARD_MS); return; }
     timer = setTimeout(function () { scene = i + 1; showScene(); runFrom(i + 1); }, ms[i]);
   }
+  // VCR counter: real elapsed time since the tape went in (REW resets it, FF jumps it ahead).
+  var t0 = 0, tick = null;
+  function elapsed() {
+    var sec = Math.max(0, Math.floor((Date.now() - t0) / 1000));
+    return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+  }
+  function updateClock() {
+    if (!sel) return;
+    var e = elapsed();
+    $('vcr').textContent = allMode ? (tapeIndex() + 1) + '/' + TAPES.length + ' ' + e : 'PLAY ' + e;
+    $('story-clock').textContent = 'SP 0:' + ('0' + e).slice(-5);
+  }
+  function startClock(offsetMs) {
+    t0 = Date.now() - (offsetMs || 0);
+    clearInterval(tick); tick = setInterval(updateClock, 250); updateClock();
+  }
+  function sceneOffset(n) { var ms = STORIES[sel] || [], sum = 0; for (var k = 0; k < n && k < ms.length; k++) sum += ms[k]; return sum; }
   function tapeIndex() { for (var k = 0; k < TAPES.length; k++) if (TAPES[k].id === sel) return k; return -1; }
   function nextTape() {
     clearTimeout(timer);
     var next = TAPES[tapeIndex() + 1];
     if (!next) { allMode = false; render(); return; }
-    sel = next.id; scene = 0; render(); runFrom(0);
+    sel = next.id; scene = 0; render(); startClock(0); runFrom(0);
   }
   function inStory() { var ms = sel && STORIES[sel]; return !!ms && scene < ms.length; }
   function showScene() {
@@ -290,7 +307,7 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
         });
         holder.remove();
       }
-      $('story-clock').textContent = 'SP 0:00:' + ('0' + (1 + scene * 6)).slice(-2);
+      updateClock();
       var osd = $('osd'); osd.classList.remove('osd'); void osd.offsetWidth; osd.classList.add('osd');
     } else {
       slot.innerHTML = '';
@@ -322,14 +339,14 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
       vhs.className = 'vhs';
       vhs.textContent = 'VHS';
       b.appendChild(lab); b.appendChild(vhs);
-      b.addEventListener('click', function () { allMode = false; sel = x.id; scene = 0; render(); runFrom(0); });
+      b.addEventListener('click', function () { allMode = false; sel = x.id; scene = 0; render(); startClock(0); runFrom(0); });
       rack.appendChild(b);
     });
     screen.style.background = t ? '#0b0f1a' : '#2340c8';
     idle.hidden = !!t;
     $('led').style.background = t ? '#ff4a3d' : '#5a1a16';
     $('led').style.boxShadow = '0 0 8px ' + (t ? '#ff4a3d' : '#5a1a16');
-    $('vcr').textContent = t ? (allMode ? 'ALL ' + (tapeIndex() + 1) + '/' + TAPES.length : 'PLAY 0:01') : '--:--';
+    if (t) updateClock(); else { clearInterval(tick); $('vcr').textContent = '--:--'; }
     $('slot').textContent = t ? 'TAPE IN · ' + t.label : 'INSERT TAPE';
     if (t) {
       $('t-kind').textContent = t.kind;
@@ -350,12 +367,12 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
     showScene();
   }
   $('eject').addEventListener('click', function () { clearTimeout(timer); allMode = false; sel = null; scene = 0; render(); });
-  $('playall').addEventListener('click', function () { allMode = true; sel = TAPES[0].id; scene = 0; render(); runFrom(0); });
-  $('rew').addEventListener('click', function () { if (!sel) return; scene = 0; showScene(); runFrom(0); });
+  $('playall').addEventListener('click', function () { allMode = true; sel = TAPES[0].id; scene = 0; render(); startClock(0); runFrom(0); });
+  $('rew').addEventListener('click', function () { if (!sel) return; scene = 0; showScene(); startClock(0); runFrom(0); });
   $('ff').addEventListener('click', function () {
     if (!sel) return;
     if (!inStory()) { if (allMode) nextTape(); return; }
-    scene += 1; showScene(); runFrom(scene);
+    scene += 1; startClock(sceneOffset(scene)); showScene(); runFrom(scene);
   });
   render();
 
