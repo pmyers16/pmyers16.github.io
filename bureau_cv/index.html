@@ -1,0 +1,394 @@
+---
+layout: null
+sitemap: false
+permalink: /bureau_cv/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Department of Résumé Services · P. Myers</title>
+<meta name="description" content="To view Patrick Myers's skills, please take a number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@400;700&family=Caveat:wght@700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{min-height:100vh;font-family:'Space Grotesk',system-ui,sans-serif;color:#2b2a24;
+  background:linear-gradient(#f4f1e4 0 6px,transparent 6px) 0 0/100% 120px,linear-gradient(#e7e1cc,#d9d1b6)}
+[hidden]{display:none !important}
+a{color:#2f5d3a}
+.wrap{max-width:900px;margin:0 auto;padding:24px 18px 48px;box-sizing:border-box}
+.lights{height:14px;margin:-24px -18px 22px;background:repeating-linear-gradient(90deg,#fffef6 0 180px,transparent 180px 260px);box-shadow:0 8px 26px rgba(255,255,230,.9);animation:buzz 7s infinite}
+@keyframes buzz{0%,100%{opacity:1}61%{opacity:1}62%{opacity:.4}63%{opacity:1}64%{opacity:.6}65%{opacity:1}}
+.sign{background:#2f5d3a;color:#f4f1e4;border-radius:6px;padding:14px 20px;box-shadow:0 6px 0 #1d3b24;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.sign .dept{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.sign .title{font-size:26px;font-weight:700;line-height:1.1}
+.board{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.led{flex:1 1 200px;background:#140606;border-radius:6px;padding:10px 16px;box-shadow:inset 0 0 20px #000,0 4px 0 #6d6656}
+.led .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c8bfa8}
+.led .v{font-family:'VT323',monospace;font-size:52px;line-height:1;color:#ff4632;text-shadow:0 0 10px rgba(255,70,50,.7)}
+.led .v.dim{color:#5a1a14;text-shadow:none}
+.counter{background:#fbfaf3;border:3px solid #6d6656;border-radius:6px;box-shadow:0 10px 0 #b9b096,0 16px 30px rgba(0,0,0,.18);padding:28px 28px 22px}
+.counter h2{margin:0 0 8px;font-size:26px}
+.counter p{line-height:1.5}
+.window-tag{display:inline-block;background:#f2c14e;color:#3b2c00;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid #1d3b24;background:#2f5d3a;color:#fff;font:700 16px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1d3b24;text-decoration:none}
+.btn:hover{background:#3a6e46}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d3b24}
+.btn.alt{background:#fbfaf3;color:#2b2a24;border-color:#6d6656;box-shadow:0 4px 0 #6d6656}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+/* ticket dispenser */
+.dispenser{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.machine{width:150px;height:190px;border-radius:70px 70px 12px 12px;background:linear-gradient(160deg,#e04a35,#a9291a);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 8px 0 #6e190f;position:relative;flex:none}
+.machine::after{content:"TAKE A NUMBER";position:absolute;top:44px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.12em}
+.machine .slot{position:absolute;left:30px;right:30px;bottom:52px;height:12px;border-radius:6px;background:#3a0b05}
+.ticket{display:inline-block;background:#fff6d8;border:2px dashed #c9a24a;padding:10px 18px;font-family:'VT323',monospace;font-size:42px;line-height:1;transform:rotate(-3deg);box-shadow:0 6px 12px rgba(0,0,0,.15)}
+.log{margin:16px 0 0;padding:12px 16px;background:#141310;color:#d7d0b8;border-radius:6px;font-family:'VT323',monospace;font-size:22px;height:150px;overflow-y:auto;list-style:none}
+.log li{margin:2px 0}
+.log li.you{color:#7cf29b}
+.log li.bad{color:#ff8a7a}
+.nag{min-height:24px;font-weight:700;color:#a9291a}
+/* forms */
+.form{font-family:'Courier Prime',monospace;background:#fffef4;border:1px solid #c8bfa8;padding:22px 24px;box-shadow:0 2px 0 #c8bfa8}
+.form .hdr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid #2b2a24;padding-bottom:6px;margin-bottom:14px;font-weight:700}
+.f{margin:12px 0}
+.f label,.f legend{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input[type=text],.f select{width:100%;box-sizing:border-box;font:16px 'Courier Prime',monospace;padding:8px 10px;border:1px solid #6d6656;background:#fff;border-radius:2px;min-height:44px}
+.f fieldset{border:none;margin:0;padding:0}
+.inits{display:flex;gap:10px;flex-wrap:wrap}
+.inits input{width:70px !important;text-align:center}
+.radios label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin-right:16px;min-height:32px}
+.sig{display:block;width:100%;height:130px;background:#fff;border:1px solid #6d6656;border-bottom:2px solid #2b2a24;touch-action:none;cursor:crosshair}
+.fine{font-size:11px;color:#6d6656;margin-top:10px}
+.reject{border:3px solid #a9291a;color:#a9291a;background:#fff0ec;padding:10px 14px;font-weight:700;margin-bottom:12px;transform:rotate(-1deg)}
+.extra{border-top:1px dashed #6d6656;margin-top:16px;padding-top:6px}
+/* stamping */
+.closed{display:inline-block;font-weight:700;background:#fff;border:3px solid #2b2a24;padding:10px 18px;font-size:20px;transform:rotate(2deg);margin:8px 0}
+.closed .clock{font-family:'VT323',monospace;font-size:36px;display:block}
+.sheet{position:relative;height:280px;margin-top:14px;background:#fffef4;border:1px solid #c8bfa8;overflow:hidden;cursor:none;touch-action:none;font-family:'Courier Prime',monospace}
+.sheet .lines{position:absolute;left:24px;right:24px;top:22px;font-size:13px;color:#8a836f;line-height:1.6;pointer-events:none}
+.sheet .box{position:absolute;right:40px;bottom:30px;width:170px;height:100px;border:2px dashed #2b2a24;display:flex;align-items:center;justify-content:center;font-size:12px;color:#6d6656;pointer-events:none}
+.mark{position:absolute;width:150px;height:80px;margin:-40px 0 0 -75px;border:5px double #c0281b;color:#c0281b;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 26px 'Courier Prime',monospace;letter-spacing:.08em;transform:rotate(-8deg);opacity:.85;pointer-events:none;mix-blend-mode:multiply}
+.mark.bad{border-color:#5a5a5a;color:#5a5a5a;opacity:.5}
+.cursor{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7b4b2a,#3d2412);box-shadow:0 8px 14px rgba(0,0,0,.35);pointer-events:none;display:none}
+.sheet:hover .cursor{display:block}
+/* final */
+.cert{border:6px double #2f5d3a;padding:22px 26px;background:#fffef4;position:relative}
+.cert h3{margin:18px 0 6px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#2f5d3a}
+.cert ul{margin:0;padding-left:20px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#e9f1ea;border:1px solid #2f5d3a;border-radius:999px;padding:5px 12px;font-size:14px}
+.seal{position:absolute;top:14px;right:16px;width:96px;height:96px;border-radius:50%;border:4px double #c0281b;color:#c0281b;display:flex;align-items:center;justify-content:center;text-align:center;font:700 12px/1.2 'Courier Prime',monospace;transform:rotate(12deg)}
+.survey{margin-top:18px;padding-top:14px;border-top:1px dashed #6d6656}
+.skip{display:block;margin:26px auto 0;background:none;border:none;color:#6d6656;font:11px 'Space Grotesk',sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+@media (max-width:600px){.counter{padding:20px 16px}.led .v{font-size:40px}.cert{padding:18px 14px}.seal{position:static;margin:0 0 10px auto}}
+@media (prefers-reduced-motion:reduce){.lights{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lights" aria-hidden="true"></div>
+  <div class="sign">
+    <div><div class="dept">Department of Résumé Services · Branch 16</div><div class="title">Office of P. Myers, Biomedical Engineer</div></div>
+    <div class="dept">Hours: whenever · Lunch: also whenever</div>
+  </div>
+
+  <div class="board" aria-live="polite">
+    <div class="led"><div class="k">Now serving</div><div class="v" id="serving">A-32</div></div>
+    <div class="led"><div class="k">Your number</div><div class="v dim" id="yours">—</div></div>
+  </div>
+
+  <main class="counter">
+    <!-- 1. take a number -->
+    <section id="s-start">
+      <span class="window-tag">Lobby</span>
+      <h2>Requesting a résumé?</h2>
+      <p>Viewing the skills of P. Myers requires an in-person visit. Please take a number and wait to be called. Thank you for your patience. Your patience is very important to us.</p>
+      <div class="dispenser">
+        <div class="machine" aria-hidden="true"><div class="slot"></div></div>
+        <div><button class="btn" id="take" type="button">Take a number</button>
+          <p class="fine">Numbers are non-transferable and expire at the end of time.</p></div>
+      </div>
+    </section>
+
+    <!-- 2. wait -->
+    <section id="s-wait" hidden>
+      <span class="window-tag">Waiting area</span>
+      <h2>Please have a seat.</h2>
+      <div class="row"><span class="ticket" id="ticket">A-47</span><span id="eta">Estimated wait: soon-ish</span></div>
+      <ul class="log" id="log"></ul>
+      <div class="row">
+        <button class="btn alt" id="cut" type="button">Can I just see the résumé?</button>
+        <span class="nag" id="nag" role="status"></span>
+      </div>
+    </section>
+
+    <!-- 3. the form -->
+    <section id="s-form" hidden>
+      <span class="window-tag">Window 3</span>
+      <h2>Please complete Form <span id="formname">RV-35</span>.</h2>
+      <div class="reject" id="reject" hidden role="alert"></div>
+      <form class="form" id="rv" novalidate autocomplete="off">
+        <div class="hdr"><span>APPLICATION TO VIEW A RÉSUMÉ</span><span id="formcode">FORM RV-35 (REV. 1987)</span></div>
+        <div class="f"><label for="nm">1. Full legal name</label><input type="text" id="nm" maxlength="60"></div>
+        <div class="f"><label for="why">2. Reason for viewing</label>
+          <select id="why"><option value="">— select —</option><option>I might hire him</option><option>Professional curiosity</option><option>I'm lost and this seemed like the right line</option><option>I am his mom</option><option>Other (please explain in person, at Window 9)</option></select></div>
+        <div class="f"><fieldset class="radios"><legend>3. Have you ever been a résumé?</legend>
+          <label><input type="radio" name="been" value="no"> No</label><label><input type="radio" name="been" value="yes"> Yes</label><label><input type="radio" name="been" value="decline"> Decline to state</label></fieldset></div>
+        <div class="f"><fieldset><legend>4. Initial here, here and here</legend>
+          <div class="inits"><input type="text" id="i1" maxlength="4" aria-label="Initials, box 1"><input type="text" id="i2" maxlength="4" aria-label="Initials, box 2"><input type="text" id="i3" maxlength="4" aria-label="Initials, box 3"></div></fieldset></div>
+        <div class="f"><fieldset class="radios"><legend>5. Pen</legend>
+          <label><input type="radio" name="ink" value="blue" checked> Blue (the pen on the chain)</label><label><input type="radio" name="ink" value="black"> Black</label></fieldset></div>
+        <div class="f"><label id="siglab">6. Signature (sign with your finger or mouse)</label>
+          <canvas class="sig" id="sig" aria-labelledby="siglab"></canvas>
+          <div class="row" style="margin-top:6px"><button class="btn alt" id="sigclear" type="button" style="min-height:36px;padding:0 12px;font-size:13px">Clear signature</button></div></div>
+        <div class="extra" id="extra" hidden>
+          <div class="f"><label for="caps">7. Full legal name again, in ALL CAPS</label><input type="text" id="caps" maxlength="60"></div>
+          <div class="f"><label><input type="checkbox" id="swear"> I solemnly swear to use this résumé only for good.</label></div>
+        </div>
+        <div class="row"><button class="btn" type="submit">Submit form</button></div>
+        <p class="fine">Incomplete, illegible or overly legible forms will be returned. Do not fold, spindle or mutilate.</p>
+      </form>
+    </section>
+
+    <!-- 4. stamp -->
+    <section id="s-stamp" hidden>
+      <span class="window-tag">Window 7</span>
+      <h2 id="stamph">Proceed to Window 7 for an official stamp.</h2>
+      <div class="closed" id="closed"><span>BACK IN 5 MINUTES</span><span class="clock" id="clock">5:00</span></div>
+      <div id="stampwrap" hidden>
+        <p>The clerk hands you the stamp. Please stamp inside the designated box. Only inside the box.</p>
+        <div class="sheet" id="sheet" aria-label="Form to stamp">
+          <div class="lines">RV-35 · APPLICATION TO VIEW A RÉSUMÉ<br>Applicant: <span id="appl"></span><br>Reviewed by: Window 3<br>Approved by: ____________<br>Copies: white (applicant), yellow (Window 7), pink (lost)</div>
+          <div class="box">OFFICIAL USE ONLY</div>
+          <div class="cursor" id="stampcur"></div>
+        </div>
+        <div class="row"><span class="nag" id="stampnag" role="status"></span></div>
+        <div class="row"><button class="btn alt" id="stampkey" type="button">Stamp the box (keyboard)</button></div>
+      </div>
+    </section>
+
+    <!-- 5. released -->
+    <section id="s-final" hidden>
+      <span class="window-tag">Window 1</span>
+      <h2>Your request has been granted.</h2>
+      <p id="took"></p>
+      <div class="cert" id="cert" tabindex="-1">
+        <div class="seal">CERTIFIED<br>COPY<br>No. 47</div>
+        <div style="font:700 24px 'Courier Prime',monospace">PATRICK MYERS, D.Eng.</div>
+        <div style="color:#6d6656">Biomedical engineer · 7 years in computational neuroscience · pmyers16@jhu.edu</div>
+        <h3>Skills, as approved</h3>
+        <div class="chips">
+          <span class="chip">Python (scikit-learn, PyTorch, MNE)</span><span class="chip">MATLAB</span><span class="chip">Machine learning</span>
+          <span class="chip">Neural signal processing (EEG, iEEG, MRI, LFP)</span><span class="chip">Control theory and state-space modeling</span>
+          <span class="chip">Closed-loop controller design</span><span class="chip">Electrical nerve stimulation</span><span class="chip">Rodent electrophysiology</span>
+          <span class="chip">REST APIs</span><span class="chip">AWS</span><span class="chip">Java (front end)</span>
+          <span class="chip">FDA 510(k) and regulatory submissions</span><span class="chip">Risk analysis, verification and validation</span><span class="chip">IP applications</span>
+        </div>
+        <h3>Experience on file</h3>
+        <ul>
+          <li><b>Graduate Research Scientist</b>, Neuromedical Control Systems Lab, Johns Hopkins · 2023 – present</li>
+          <li><b>Director of Product Development</b>, Neurologic Solutions · 2019 – 2024</li>
+          <li><b>Assistant Research Scientist</b>, Neuromedical Control Systems Lab, Johns Hopkins · 2021 – 2023</li>
+        </ul>
+        <h3>Education on file</h3>
+        <ul><li>B.S. 2018, M.Eng. 2019, D.Eng. 2025 in Biomedical Engineering, Johns Hopkins University</li></ul>
+        <div class="row"><a class="btn" href="/files/Patrick_Myers_resume.pdf">Full résumé (PDF)</a><a class="btn alt" href="https://scholar.google.com/citations?user=HjXiQD8AAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
+      </div>
+      <div class="survey">
+        <b>How was your visit today?</b>
+        <div class="row" id="rate">
+          <button class="btn alt" type="button">Poor</button><button class="btn alt" type="button">Poor</button><button class="btn alt" type="button">Poor</button>
+        </div>
+        <p class="nag" id="thanks" role="status"></p>
+      </div>
+    </section>
+
+    <button class="skip" id="skip" type="button">Accessibility accommodation (Form ADA-1): skip directly to the résumé</button>
+  </main>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['s-start', 's-wait', 's-form', 's-stamp', 's-final'];
+  var serving = 32, mine = 47, t0 = null, timers = [], actx = null;
+  function show(id) { screens.forEach(function (s) { $(s).hidden = s !== id; }); $('skip').hidden = id === 's-final'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+  function tone(f, d, type, v) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); var o = actx.createOscillator(), g = actx.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.value = v || 0.07; o.connect(g); g.connect(actx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + d); o.stop(actx.currentTime + d); } catch (e) {} }
+  function ding() { tone(988, 0.5); later(function () { tone(784, 0.7); }, 220); }
+  function log(text, cls) { var li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; $('log').appendChild(li); $('log').scrollTop = 1e6; }
+  function fmt(n) { return 'A-' + n; }
+
+  // ---------- 1-2. take a number, wait ----------
+  $('take').addEventListener('click', function () {
+    t0 = Date.now();
+    $('yours').textContent = fmt(mine); $('yours').classList.remove('dim'); $('ticket').textContent = fmt(mine);
+    tone(1400, 0.08, 'square', 0.03);
+    show('s-wait');
+    log('Welcome. Your number is ' + fmt(mine) + '.', 'you');
+    queue();
+  });
+  var EVENTS = {
+    36: ['Window 2 is now closed for lunch.', 2600],
+    40: ['A-40 did not respond. Calling A-40 again.', 1800],
+    43: ['System outage. Please continue to hold.', 3200]
+  };
+  function queue() {
+    if (serving >= mine) return;
+    var wait = 650 + Math.random() * 500;
+    later(function () {
+      serving++;
+      $('serving').textContent = fmt(serving);
+      var win = 1 + Math.floor(Math.random() * 6);
+      if (serving === mine) { ding(); log(fmt(mine) + ', please proceed to Window 3.', 'you'); later(function () { show('s-form'); setupSig(); }, 1400); return; }
+      log(fmt(serving) + ' to Window ' + win + '.');
+      $('eta').textContent = 'Estimated wait: ' + (mine - serving) + ' more ' + (mine - serving === 1 ? 'person' : 'people');
+      var ev = EVENTS[serving];
+      if (ev) { log(ev[0], 'bad'); later(queue, ev[1]); } else queue();
+    }, wait);
+  }
+  var cuts = 0;
+  $('cut').addEventListener('click', function () {
+    cuts++;
+    mine += 2;
+    $('yours').textContent = fmt(mine); $('ticket').textContent = fmt(mine);
+    $('nag').textContent = cuts === 1 ? 'Please wait your turn. You have been moved to ' + fmt(mine) + '.' : cuts === 2 ? 'Sir/ma’am. ' + fmt(mine) + '.' : 'We can do this all day. ' + fmt(mine) + '.';
+    log('Line-cutting detected. New number: ' + fmt(mine) + '.', 'bad');
+    tone(180, 0.3, 'square', 0.05);
+  });
+
+  // ---------- 3. the form ----------
+  var tries = 0, inked = false, sigCtx = null;
+  function setupSig() {
+    var c = $('sig'), r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    c.width = r.width * dpr; c.height = r.height * dpr;
+    sigCtx = c.getContext('2d'); sigCtx.scale(dpr, dpr); sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
+    inked = false;
+  }
+  (function () {
+    var c = $('sig'), drawing = false;
+    function pt(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    c.addEventListener('pointerdown', function (e) {
+      if (!sigCtx) setupSig();
+      drawing = true; c.setPointerCapture(e.pointerId);
+      sigCtx.strokeStyle = document.querySelector('input[name=ink]:checked').value === 'black' ? '#111' : '#1f4fb8';
+      var p = pt(e); sigCtx.beginPath(); sigCtx.moveTo(p[0], p[1]);
+    });
+    c.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); sigCtx.lineTo(p[0], p[1]); sigCtx.stroke(); inked = true; });
+    c.addEventListener('pointerup', function () { drawing = false; });
+    c.addEventListener('pointercancel', function () { drawing = false; });
+  })();
+  function clearSig() { if (sigCtx) { var c = $('sig'); sigCtx.clearRect(0, 0, c.width, c.height); } inked = false; }
+  $('sigclear').addEventListener('click', clearSig);
+  // Keyboard users can't draw: a typed "X" counts as a signature.
+  $('sig').setAttribute('tabindex', '0');
+  $('sig').addEventListener('keydown', function (e) {
+    if (e.key.length === 1) { if (!sigCtx) setupSig(); sigCtx.font = '700 40px Caveat, cursive'; sigCtx.fillStyle = document.querySelector('input[name=ink]:checked').value === 'black' ? '#111' : '#1f4fb8'; sigCtx.fillText('X', 20 + Math.random() * 200, 80); inked = true; }
+  });
+
+  function reject(msg) { var r = $('reject'); r.textContent = msg; r.hidden = false; tone(150, 0.35, 'sawtooth', 0.05); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('rv').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('nm').value.trim();
+    var missing = [];
+    if (!name) missing.push('1 (name)');
+    if (!$('why').value) missing.push('2 (reason)');
+    if (!document.querySelector('input[name=been]:checked')) missing.push('3');
+    if (!$('i1').value.trim() || !$('i2').value.trim() || !$('i3').value.trim()) missing.push('4 (all three initials)');
+    if (!inked) missing.push('6 (signature)');
+    if (tries >= 2) {
+      var caps = $('caps').value.trim();
+      if (!caps || caps !== caps.toUpperCase() || /[a-z]/.test(caps)) missing.push('7 (in ALL CAPS, please)');
+      if (!$('swear').checked) missing.push('the solemn oath');
+    }
+    if (missing.length) { reject('INCOMPLETE. Please complete item ' + missing.join(', ') + '.'); return; }
+    tries++;
+    if (tries === 1) {
+      var blue = document.querySelector('input[name=ink]:checked').value === 'blue';
+      reject(blue ? 'REJECTED: Signatures must be in black ink. The blue pen is for display purposes only.' : 'REJECTED: Signature is too legible. Please sign less clearly.');
+      clearSig();
+      return;
+    }
+    if (tries === 2) {
+      reject('REJECTED: Form RV-35 was discontinued yesterday at 4:59 PM. Your answers have been transferred to Form RV-35b, which has two new items.');
+      $('formname').textContent = 'RV-35b'; $('formcode').textContent = 'FORM RV-35b (REV. YESTERDAY)';
+      $('extra').hidden = false; $('caps').focus();
+      return;
+    }
+    $('reject').hidden = true;
+    $('appl').textContent = name;
+    tone(660, 0.12); later(function () { tone(880, 0.2); }, 120);
+    toStamp();
+  });
+
+  // ---------- 4. stamp ----------
+  function toStamp() {
+    show('s-stamp');
+    var secs = 300, clock = $('clock');
+    var iv = setInterval(function () {
+      secs -= 37 + Math.floor(Math.random() * 20);
+      if (secs <= 0) {
+        clearInterval(iv);
+        $('closed').hidden = true; $('stamph').textContent = 'The clerk has returned.';
+        $('stampwrap').hidden = false; ding();
+        return;
+      }
+      clock.textContent = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
+    }, 600);
+    timers.push(iv);
+  }
+  (function () {
+    var sheet = $('sheet'), cur = $('stampcur'), stamped = false, misses = 0;
+    function local(e) { var r = sheet.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; }
+    sheet.addEventListener('pointermove', function (e) { var p = local(e); cur.style.left = p[0] + 'px'; cur.style.top = p[1] + 'px'; });
+    function place(x, y, ok) {
+      var m = document.createElement('div'); m.className = 'mark' + (ok ? '' : ' bad'); m.textContent = ok ? 'APPROVED' : 'VOID';
+      m.style.left = x + 'px'; m.style.top = y + 'px'; m.style.transform = 'rotate(' + (-14 + Math.random() * 12) + 'deg)';
+      sheet.appendChild(m);
+      tone(ok ? 90 : 70, 0.18, 'square', 0.08);
+    }
+    function approve() {
+      stamped = true; $('stampnag').textContent = 'Approved. Proceed to Window 1 to collect your résumé.';
+      later(finish, 1600);
+    }
+    sheet.addEventListener('pointerdown', function (e) {
+      if (stamped) return;
+      var p = local(e), r = p[2];
+      var bx = r.width - 40 - 170, by = r.height - 30 - 100;
+      var inside = p[0] > bx + 20 && p[0] < bx + 150 && p[1] > by + 15 && p[1] < by + 85;
+      place(p[0], p[1], inside);
+      if (inside) approve();
+      else { misses++; $('stampnag').textContent = misses < 3 ? 'Stamp outside designated area. That copy is now void. Please try again.' : 'Inside. The. Box.'; }
+    });
+    $('stampkey').addEventListener('click', function () {
+      if (stamped) return;
+      var r = sheet.getBoundingClientRect(); place(r.width - 40 - 85, r.height - 30 - 50, true); approve();
+    });
+  })();
+
+  // ---------- 5. released ----------
+  function finish() {
+    timers.forEach(clearTimeout); timers = [];
+    show('s-final');
+    $('serving').textContent = fmt(mine);
+    if (t0) {
+      var s = Math.round((Date.now() - t0) / 1000);
+      $('took').textContent = 'Total processing time: ' + Math.floor(s / 60) + ' min ' + (s % 60) + ' s. A new branch record.';
+    } else {
+      $('took').textContent = 'Accommodation granted. No line, no forms, no stamp. (Please don’t tell the others.)';
+    }
+    $('cert').focus({ preventScroll: true });
+  }
+  [].forEach.call(document.querySelectorAll('#rate button'), function (b, i) {
+    b.addEventListener('click', function () { $('thanks').textContent = 'Thank you. Your feedback (“Poor”) has been filed under “Positive.”'; });
+  });
+  $('skip').addEventListener('click', function () { t0 = null; finish(); });
+})();
+</script>
+</body>
+</html>
