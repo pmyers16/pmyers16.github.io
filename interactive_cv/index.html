@@ -29,27 +29,53 @@ a{color:#f3e6cc}a:hover{color:#ffffff}
 .tape .vhs{font-size:10px;font-weight:700;letter-spacing:.1em;color:#a5a5a5}
 .gap{width:50px;height:220px;flex-shrink:0;box-sizing:border-box;border:2px dashed rgba(243,230,204,.3);border-radius:3px}
 [hidden]{display:none !important}
-#rack{flex-wrap:wrap}
 #play{overflow-y:auto}
-@media (max-width:720px){
-.tv-side,.door{display:none !important}
-.tv-body{padding:12px !important;gap:0 !important;border-radius:16px !important}
-.bezel{padding:8px !important;border-radius:12px !important}
-header{padding:20px 16px !important}
-main{padding:8px 10px 32px !important}
-#screen{aspect-ratio:auto !important;min-height:420px;border-radius:28px/22px !important}
-#idle>div:nth-child(2){font-size:52px !important}
-#play{padding:18px 20px !important;gap:6px !important}
-#play>div:nth-child(1){font-size:22px !important}
-#play>div:nth-child(2){font-size:19px !important;margin-top:4px !important}
-#play>div:nth-child(3){font-size:34px !important}
-#play>div:nth-child(4),#play>div:nth-child(5),#play>div:nth-child(6){font-size:19px !important}
-.tape,.gap{width:44px;height:190px}
-}
+
+html,body{background:#4a2e1a}
+.room{min-height:100vh;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow-x:hidden;font-family:'Space Grotesk',system-ui,sans-serif;color:#f3e6cc;
+background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e110a calc(120px * var(--s,1)),#1e110a calc(134px * var(--s,1)),transparent calc(134px * var(--s,1))),repeating-linear-gradient(90deg,#5e3c23 0 64px,#4a2e1a 64px 68px,#55361f 68px 132px,#4a2e1a 132px 136px)}
+#stage{position:relative;flex-shrink:0}
+#stage-inner{position:absolute;top:0;left:0;width:1360px;height:940px;transform-origin:0 0;display:flex;flex-direction:column;box-sizing:border-box}
+/* phone / portrait: tapes piled on the TV, TV on the console */
+.portrait #stage-inner{width:420px;height:auto}
+.portrait header{flex-direction:column;align-items:flex-start !important;padding:18px 16px 10px !important;gap:12px !important}
+.portrait .main{padding:6px 6px 40px !important}
+.portrait .scene{width:100% !important}
+.portrait .toprow{flex-direction:column-reverse;align-items:stretch !important;gap:0 !important;padding:0 10px !important}
+.portrait .tv{width:100% !important}
+.portrait .tv-side{display:none !important}
+.portrait .tv-body{padding:14px !important;gap:0 !important;border-radius:16px !important}
+.portrait .bezel{padding:8px !important;border-radius:12px !important}
+.portrait #screen{border-radius:30px/24px !important}
+.portrait .rackcol{width:auto !important;gap:10px !important;padding:0 18px}
+.portrait .rackhead{flex-wrap:nowrap !important}
+.portrait .sticky{font-size:15px !important;padding:8px 10px !important}
+.portrait .legend{font-size:11px !important;gap:2px !important}
+.portrait .shelf{border:none !important;background:none !important;box-shadow:none !important;padding:0 !important}
+.portrait #rack{flex-direction:column !important;align-items:stretch !important;gap:3px !important}
+.portrait .tape,.portrait .gap{width:auto;height:34px}
+.portrait .tape{flex-direction:row;padding:5px 8px 5px 10px;box-shadow:0 2px 0 rgba(0,0,0,.6)}
+.portrait #rack>:nth-child(odd){margin:0 8px 0 0}
+.portrait #rack>:nth-child(even){margin:0 0 0 8px}
+.portrait .tape .label{writing-mode:horizontal-tb;transform:none;height:100%;font-size:15px}
+.portrait .tape:hover,.portrait .tape:focus-visible{transform:translateX(-6px)}
+.portrait .door{display:none !important}
+.portrait .cbody{margin:0 4px !important;padding:10px !important}
+.portrait .cubby{min-height:0 !important;padding:10px !important}
+.portrait .legs{padding:0 36px !important}
+.portrait .ch{font-size:22px !important;top:16px !important;left:22px !important}
+.portrait .insert{font-size:46px !important}
+.portrait .hint{font-size:19px !important}
+.portrait #play{padding:16px 20px !important;gap:5px !important}
+.portrait #play>div:nth-child(1){font-size:19px !important}
+.portrait #play>div:nth-child(2){font-size:16px !important;margin-top:2px !important}
+.portrait #play>div:nth-child(3){font-size:28px !important}
+.portrait #play>div:nth-child(4),.portrait #play>div:nth-child(5),.portrait #play>div:nth-child(6){font-size:16px !important}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; font-family: 'Space Grotesk', system-ui, sans-serif; color: #f3e6cc; background: linear-gradient(to top, #7a3f1e 0, #8a4a24 120px, #1e110a 120px, #1e110a 134px, transparent 134px), repeating-linear-gradient(90deg, #5e3c23 0 64px, #4a2e1a 64px 68px, #55361f 68px 132px, #4a2e1a 132px 136px)">
+<div class="room" id="room">
+<div id="stage"><div id="stage-inner">
 
   <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 48px">
     <div style="background: #2b1a0e; border: 3px solid #b8863b; border-radius: 6px; padding: 10px 20px; box-shadow: 0 6px 0 rgba(0,0,0,.35)">
@@ -59,21 +85,21 @@ main{padding:8px 10px 32px !important}
     <a href="/files/Patrick_Myers_resume.pdf" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(20,12,6,.55); border: 1px solid rgba(243,230,204,.4); font-size: 15px; font-weight: 600; text-decoration: none">Skip to plain résumé →</a>
   </header>
 
-  <main style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 24px 40px">
-    <div style="width: 1260px; max-width: 100%; display: flex; flex-direction: column">
+  <main class="main" style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 24px 40px">
+    <div class="scene" style="width: 1260px; max-width: 100%; display: flex; flex-direction: column">
 
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 44px; padding: 0 28px">
+      <div class="toprow" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 44px; padding: 0 28px">
 
-        <div style="width: 760px; max-width: 100%; display: flex; flex-direction: column; align-items: center">
+        <div class="tv" style="width: 760px; max-width: 100%; display: flex; flex-direction: column; align-items: center">
           <div class="tv-body" style="width: 100%; box-sizing: border-box; display: flex; gap: 22px; padding: 26px; border-radius: 22px; background: linear-gradient(160deg, #7b5030, #5a3820); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 18px 30px rgba(0,0,0,.45)">
             <div class="bezel" style="flex: 1; min-width: 0; background: #141414; border-radius: 18px; padding: 14px">
               <div style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 48px / 36px; background: #2340c8; box-shadow: inset 0 0 80px rgba(0,0,0,.65)" id="screen">
 
                 
                   <div id="idle" class="glow" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; font-family: 'VT323', monospace; color: #ffffff">
-                    <div style="position: absolute; top: 26px; left: 36px; font-size: 34px">CH 03</div>
-                    <div style="font-size: 78px; line-height: 1">INSERT TAPE</div>
-                    <div style="font-size: 28px; opacity: .85">pick one from the rack →</div>
+                    <div class="ch" style="position: absolute; top: 26px; left: 36px; font-size: 34px">CH 03</div>
+                    <div class="insert" style="font-size: 78px; line-height: 1">INSERT TAPE</div>
+                    <div class="hint" style="font-size: 28px; opacity: .85">pick a tape from the rack</div>
                   </div>
 
                   <div id="play" hidden aria-live="polite" class="glow" style="position: absolute; inset: 0; box-sizing: border-box; padding: 28px 42px; display: flex; flex-direction: column; gap: 10px; font-family: 'VT323', monospace; color: #ffffff">
@@ -106,26 +132,26 @@ main{padding:8px 10px 32px !important}
           </div>
         </div>
 
-        <div style="width: 384px; max-width: 100%; display: flex; flex-direction: column; gap: 14px">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-            <div style="transform: rotate(-3deg); background: #f6e27a; color: #2b1a0e; font-family: 'Permanent Marker', cursive; font-size: 19px; padding: 10px 14px; box-shadow: 0 6px 12px rgba(0,0,0,.35)">Pick a tape, any tape.</div>
-            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #f3e6cc">
+        <div class="rackcol" style="width: 384px; max-width: 100%; display: flex; flex-direction: column; gap: 14px">
+          <div class="rackhead" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+            <div class="sticky" style="transform: rotate(-3deg); background: #f6e27a; color: #2b1a0e; font-family: 'Permanent Marker', cursive; font-size: 19px; padding: 10px 14px; box-shadow: 0 6px 12px rgba(0,0,0,.35)">Pick a tape, any tape.</div>
+            <div class="legend" style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #f3e6cc">
               <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f2c14e"></span>Research</span>
               <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #ef7a4f"></span>Work</span>
               <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #7cc4c0"></span>Education</span>
               <span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f4f1e8"></span>Home video</span>
             </div>
           </div>
-          <div style="box-sizing: border-box; padding: 16px 14px 0; border: 8px solid #3b2414; border-bottom-width: 12px; border-radius: 4px 4px 2px 2px; background: #24150b; box-shadow: inset 0 10px 20px rgba(0,0,0,.6), 0 10px 16px rgba(0,0,0,.35)">
+          <div class="shelf" style="box-sizing: border-box; padding: 16px 14px 0; border: 8px solid #3b2414; border-bottom-width: 12px; border-radius: 4px 4px 2px 2px; background: #24150b; box-shadow: inset 0 10px 20px rgba(0,0,0,.6), 0 10px 16px rgba(0,0,0,.35)">
             <div style="display: flex; gap: 8px; align-items: flex-end; justify-content: center" id="rack"></div>
           </div>
         </div>
       </div>
 
       <div style="height: 20px; border-radius: 6px 6px 2px 2px; background: linear-gradient(#a06a3e, #7d5230); box-shadow: 0 2px 0 #3b2414"></div>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 16px 18px; margin: 0 10px; background: linear-gradient(#5c3a21, #4a2e19); box-shadow: 0 18px 26px rgba(0,0,0,.45)">
+      <div class="cbody" style="display: flex; flex-wrap: wrap; gap: 14px; padding: 16px 18px; margin: 0 10px; background: linear-gradient(#5c3a21, #4a2e19); box-shadow: 0 18px 26px rgba(0,0,0,.45)">
         <div class="door" aria-hidden="true" style="flex: 1 1 240px; min-height: 130px; border-radius: 4px; background: repeating-linear-gradient(90deg, #6e4628 0 10px, #4a2e19 10px 13px); box-shadow: inset 0 0 0 3px #3b2414; position: relative"><div style="position: absolute; right: 14px; top: 50%; width: 8px; height: 40px; margin-top: -20px; border-radius: 4px; background: #c9a15a"></div></div>
-        <div style="flex: 1 1 560px; min-height: 130px; box-sizing: border-box; border-radius: 4px; padding: 18px 22px; background: #160d07; box-shadow: inset 0 10px 22px rgba(0,0,0,.8); display: flex; flex-direction: column; justify-content: flex-end">
+        <div class="cubby" style="flex: 1 1 560px; min-height: 130px; box-sizing: border-box; border-radius: 4px; padding: 18px 22px; background: #160d07; box-shadow: inset 0 10px 22px rgba(0,0,0,.8); display: flex; flex-direction: column; justify-content: flex-end">
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 6px; background: linear-gradient(#2a2a2d, #19191b); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 0 #000">
             <div style="flex: 1 1 200px; height: 30px; border-radius: 3px; background: #050505; box-shadow: inset 0 3px 6px rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: .14em; color: #a8a8a8" id="slot">INSERT TAPE</div>
             <div style="font-family: 'VT323', monospace; font-size: 24px; color: #6ef2a0; background: #07130d; padding: 2px 12px; border-radius: 3px; text-shadow: 0 0 6px rgba(110,242,160,.7); min-width: 120px; text-align: center" id="vcr">--:--</div>
@@ -134,12 +160,13 @@ main{padding:8px 10px 32px !important}
         </div>
         <div class="door" aria-hidden="true" style="flex: 1 1 240px; min-height: 130px; border-radius: 4px; background: repeating-linear-gradient(90deg, #6e4628 0 10px, #4a2e19 10px 13px); box-shadow: inset 0 0 0 3px #3b2414; position: relative"><div style="position: absolute; left: 14px; top: 50%; width: 8px; height: 40px; margin-top: -20px; border-radius: 4px; background: #c9a15a"></div></div>
       </div>
-      <div aria-hidden="true" style="display: flex; justify-content: space-between; padding: 0 70px">
+      <div class="legs" aria-hidden="true" style="display: flex; justify-content: space-between; padding: 0 70px">
         <div style="width: 16px; height: 54px; background: linear-gradient(90deg, #3b2414, #5c3a21); clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); transform: skewX(8deg)"></div>
         <div style="width: 16px; height: 54px; background: linear-gradient(90deg, #3b2414, #5c3a21); clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%); transform: skewX(-8deg)"></div>
       </div>
     </div>
   </main>
+</div></div>
 </div>
 <script>
 (function () {
@@ -210,6 +237,28 @@ main{padding:8px 10px 32px !important}
   }
   $('eject').addEventListener('click', function () { sel = null; render(); });
   render();
+
+  // Scale the whole room to the window: fit-to-screen on desktop, fit-to-width on phones.
+  var room = $('room'), stage = $('stage'), inner = $('stage-inner');
+  function fit() {
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var portrait = vw < 760 || vw / vh < 0.8;
+    room.classList.toggle('portrait', portrait);
+    var W, H, sc;
+    if (portrait) {
+      W = 420; H = inner.offsetHeight;
+      sc = Math.min(vw / W, Math.max(vh / H, 1));
+    } else {
+      W = 1360; H = 940; sc = Math.min(vw / W, vh / H);
+    }
+    inner.style.transform = 'scale(' + sc + ')';
+    stage.style.width = W * sc + 'px';
+    stage.style.height = H * sc + 'px';
+    room.style.setProperty('--s', sc);
+  }
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
 </script>
 </body>
