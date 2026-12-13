@@ -195,7 +195,8 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
             <div style="font-family: 'VT323', monospace; font-size: 24px; color: #6ef2a0; background: #07130d; padding: 2px 12px; border-radius: 3px; text-shadow: 0 0 6px rgba(110,242,160,.7); min-width: 120px; text-align: center" id="vcr">--:--</div>
             <div style="display: flex; gap: 10px; flex-wrap: nowrap"><button class="vbtn" id="rew" type="button" aria-label="Rewind this tape" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">◀◀ REW</button>
             <button class="vbtn" id="ff" type="button" aria-label="Fast-forward to the next scene" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">FF ▶▶</button>
-            <button class="vbtn" id="eject" type="button" style="min-height: 44px; padding: 0 16px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">EJECT ⏏</button></div>
+            <button class="vbtn" id="eject" type="button" style="min-height: 44px; padding: 0 16px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">EJECT ⏏</button>
+            <button class="vbtn" id="voice" type="button" aria-pressed="true" aria-label="Narration" style="min-height: 44px; padding: 0 14px; border: none; border-radius: 4px; background: #3a3a3e; color: #f0f0f0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em; cursor: pointer; box-shadow: 0 3px 0 #0c0c0d">VOICE ON</button></div>
           </div>
         </div>
         <div class="door" aria-hidden="true" style="flex: 1 1 240px; min-height: 130px; border-radius: 4px; background: repeating-linear-gradient(90deg, #6e4628 0 10px, #4a2e19 10px 13px); box-shadow: inset 0 0 0 3px #3b2414; position: relative"><div style="position: absolute; left: 14px; top: 50%; width: 8px; height: 40px; margin-top: -20px; border-radius: 4px; background: #c9a15a"></div></div>
@@ -284,6 +285,34 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
     if (!next) { allMode = false; render(); return; }
     sel = next.id; scene = 0; render(); startClock(0); runFrom(0);
   }
+  // Narration: one British voice-over clip per scene (audio/<tape>_<scene>.mp3), started on each scene change.
+  // A single <audio> element is reused so Safari keeps it unlocked after the first tape click.
+  var voice = new Audio(), voiceOn = true;
+  voice.preload = 'auto';
+  try { voiceOn = localStorage.getItem('cv-voice') !== 'off'; } catch (e) {}
+  function clipUrl(id, n) { return '/interactive_cv/audio/' + id + '_' + n + '.mp3'; }
+  function hush() { voice.pause(); }
+  function speak() {
+    hush();
+    if (!voiceOn || !inStory()) return;
+    voice.src = clipUrl(sel, scene);
+    var p = voice.play(); if (p && p.catch) p.catch(function () {});
+    var ms = STORIES[sel];
+    if (scene + 1 < ms.length && window.fetch) fetch(clipUrl(sel, scene + 1)).catch(function () {}); // warm the cache
+  }
+  function paintVoice() {
+    var b = $('voice');
+    b.textContent = voiceOn ? 'VOICE ON' : 'VOICE OFF';
+    b.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+    b.style.color = voiceOn ? '#f0f0f0' : '#8a8a8e';
+  }
+  $('voice').addEventListener('click', function () {
+    voiceOn = !voiceOn;
+    try { localStorage.setItem('cv-voice', voiceOn ? 'on' : 'off'); } catch (e) {}
+    if (!voiceOn) hush();
+    paintVoice();
+  });
+  paintVoice();
   function inStory() { var ms = sel && STORIES[sel]; return !!ms && scene < ms.length; }
   function showScene() {
     var on = inStory();
@@ -310,7 +339,9 @@ background:linear-gradient(to top,#7a3f1e 0,#8a4a24 calc(120px * var(--s,1)),#1e
       }
       updateClock();
       var osd = $('osd'); osd.classList.remove('osd'); void osd.offsetWidth; osd.classList.add('osd');
+      speak();
     } else {
+      hush();
       slot.innerHTML = '';
       if (sel) { play.classList.remove('roll'); void play.offsetWidth; play.classList.add('roll'); }
     }
